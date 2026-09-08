@@ -1,0 +1,65 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ignite_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Frontend:/var/www/html/Frontend
+      - ./Backend:/var/www/html/Backend
+      - ./uploads:/var/www/html/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ignite_network
+
+  db:
+    image: mysql:8.0
+    container_name: ignite_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ignite
+      MYSQL_USER: ignite_user
+      MYSQL_PASSWORD: ignite_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./Database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 10
+    networks:
+      - ignite_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ignite_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: ignite_user
+      PMA_PASSWORD: ignite_password
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ignite_network
+    
+
+volumes:
+  mysql_data:
+
+networks:
+  ignite_network:
+    driver: bridge
+  
