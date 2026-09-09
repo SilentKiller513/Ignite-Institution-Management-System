@@ -527,7 +527,7 @@ CREATE TABLE complaints (
     subject VARCHAR(150) NOT NULL,
     description TEXT,
     submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    responce TEXT,
+    response TEXT,
 
     responded_by INT NULL,
     responded_at DATETIME NULL,
