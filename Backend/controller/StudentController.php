@@ -2,59 +2,26 @@
 
 class StudentController
 {
-    private PDO $db;
+    private Student $studentModel;
 
-    public function __construct(PDO $db)
+    public function __construct(Student $studentModel)
     {
-        $this->db = $db;
+        $this->studentModel = $studentModel;
     }
 
-
-    public function getAll()
+    public function getAll(): void
     {
-        $stmt = $this->db->query("
-            SELECT
-                s.student_id,
-                s.student_number,
-                s.first_name,
-                s.last_name,
-                s.date_of_birth,
-                s.gender,
-                s.phone,
-                s.address,
-                s.registration_date,
-                s.status,
-                u.username,
-                u.email
-            FROM students s
-            INNER JOIN users u
-                ON s.user_id = u.user_id
-            ORDER BY s.student_id DESC
-        ");
+        $students = $this->studentModel->getAll();
 
         echo json_encode([
             "success" => true,
-            "data" => $stmt->fetchAll()
+            "data" => $students
         ]);
     }
 
-
-    public function getById($id)
+    public function getById(int $id): void
     {
-        $stmt = $this->db->prepare("
-            SELECT
-                s.*,
-                u.username,
-                u.email
-            FROM students s
-            INNER JOIN users u
-                ON s.user_id = u.user_id
-            WHERE s.student_id = ?
-        ");
-
-        $stmt->execute([$id]);
-
-        $student = $stmt->fetch();
+        $student = $this->studentModel->getById($id);
 
         if (!$student) {
 
@@ -74,98 +41,252 @@ class StudentController
         ]);
     }
 
-
-    public function create()
+    public function create(): void
     {
         $data = json_decode(
             file_get_contents("php://input"),
             true
         );
 
-        $stmt = $this->db->prepare("
-            INSERT INTO students
-            (
-                user_id,
-                student_number,
-                first_name,
-                last_name,
-                date_of_birth,
-                gender,
-                phone,
-                address
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ");
+        $required = [
+            "user_id",
+            "student_number",
+            "first_name",
+            "last_name",
+            "date_of_birth",
+            "gender",
+            "phone"
+        ];
 
-        $stmt->execute([
-            $data["user_id"],
-            $data["student_number"],
-            $data["first_name"],
-            $data["last_name"],
-            $data["date_of_birth"],
-            $data["gender"],
-            $data["phone"],
-            $data["address"] ?? null
-        ]);
+        foreach ($required as $field) {
 
-        echo json_encode([
-            "success" => true,
-            "message" => "Student created successfully",
-            "student_id" => $this->db->lastInsertId()
-        ]);
+            if (!isset($data[$field]) || $data[$field] === "") {
+
+                http_response_code(400);
+
+                echo json_encode([
+                    "success" => false,
+                    "message" => "$field is required"
+                ]);
+
+                return;
+            }
+        }
+
+        try {
+
+            $id = $this->studentModel->create($data);
+
+            echo json_encode([
+                "success" => true,
+                "message" =>
+                    "Student created successfully",
+                "student_id" => $id
+            ]);
+
+        } catch (PDOException $e) {
+
+            http_response_code(400);
+
+            echo json_encode([
+                "success" => false,
+                "message" =>
+                    "Unable to create student"
+            ]);
+        }
     }
 
-
-    public function update($id)
+    public function update(int $id): void
     {
         $data = json_decode(
             file_get_contents("php://input"),
             true
         );
 
-        $stmt = $this->db->prepare("
-            UPDATE students
-            SET
-                first_name = ?,
-                last_name = ?,
-                date_of_birth = ?,
-                gender = ?,
-                phone = ?,
-                address = ?,
-                status = ?
-            WHERE student_id = ?
-        ");
+        if (!$this->studentModel->getById($id)) {
 
-        $stmt->execute([
-            $data["first_name"],
-            $data["last_name"],
-            $data["date_of_birth"],
-            $data["gender"],
-            $data["phone"],
-            $data["address"] ?? null,
-            $data["status"],
-            $id
-        ]);
+            http_response_code(404);
+
+            echo json_encode([
+                "success" => false,
+                "message" => "Student not found"
+            ]);
+
+            return;
+        }
+
+        $this->studentModel->update($id, $data);
 
         echo json_encode([
             "success" => true,
-            "message" => "Student updated successfully"
+            "message" =>
+                "Student updated successfully"
+        ]);
+    }
+
+    public function delete(int $id): void
+    {
+        if (!$this->studentModel->getById($id)) {
+
+            http_response_code(404);
+
+            echo json_encode([
+                "success" => false,
+                "message" => "Student not found"
+            ]);
+
+            return;
+        }
+
+        $this->studentModel->delete($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Student deleted successfully"
         ]);
     }
 
 
-    public function delete($id)
-    {
-        $stmt = $this->db->prepare("
-            DELETE FROM students
-            WHERE student_id = ?
-        ");
-
-        $stmt->execute([$id]);
+    public function getEnrollments(
+        int $studentId
+    ): void {
 
         echo json_encode([
             "success" => true,
-            "message" => "Student deleted successfully"
+            "data" =>
+                $this->studentModel
+                    ->getEnrollments($studentId)
+        ]);
+    }
+
+    public function createEnrollment(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        try {
+
+            $id =
+                $this->studentModel
+                    ->createEnrollment($data);
+
+            echo json_encode([
+                "success" => true,
+                "message" =>
+                    "Enrollment created successfully",
+                "enrollment_id" => $id
+            ]);
+
+        } catch (PDOException $e) {
+
+            http_response_code(400);
+
+            echo json_encode([
+                "success" => false,
+                "message" =>
+                    "Enrollment already exists or is invalid"
+            ]);
+        }
+    }
+
+    public function updateEnrollment(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->studentModel
+            ->updateEnrollment($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Enrollment updated successfully"
+        ]);
+    }
+
+    public function deleteEnrollment(
+        int $id
+    ): void {
+
+        $this->studentModel
+            ->deleteEnrollment($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Enrollment deleted successfully"
+        ]);
+    }
+
+
+    public function getAttendance(
+        int $studentId
+    ): void {
+
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->studentModel
+                    ->getAttendance($studentId)
+        ]);
+    }
+
+    public function createAttendance(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->studentModel
+                ->createAttendance($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Attendance created successfully",
+            "attendance_id" => $id
+        ]);
+    }
+
+    public function updateAttendance(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->studentModel
+            ->updateAttendance($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Attendance updated successfully"
+        ]);
+    }
+
+    public function deleteAttendance(
+        int $id
+    ): void {
+
+        $this->studentModel
+            ->deleteAttendance($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Attendance deleted successfully"
         ]);
     }
 }
