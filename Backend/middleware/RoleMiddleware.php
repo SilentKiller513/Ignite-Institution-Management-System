@@ -1,31 +1,35 @@
 <?php
 
-    class RoleMiddleware
+class RoleMiddleware
+{
+    public static function allow(array $roles): void
     {
-        public static function allow(array $allowedRoles)
-        {
+        if (session_status() === PHP_SESSION_NONE) {
             session_start();
+        }
 
-            if(!isset($_SESSION["role_name"])) {
-                http_response_code(401);
+        if (!isset($_SESSION["role_name"])) {
 
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Authentication required"
-                ]);
+            http_response_code(401);
 
-                exit;
-            }
+            echo json_encode([
+                "success" => false,
+                "message" => "Authentication required"
+            ]);
 
-            if(!in_array($_SESSION["role_name"], $allowedRoles)){
-                http_response_code(403);
+            exit;
+        }
 
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Access denied"
-                ]);
+        if (!in_array($_SESSION["role_name"], $roles)) {
 
-                exit;
-            }
+            http_response_code(403);
+
+            echo json_encode([
+                "success" => false,
+                "message" => "Access denied"
+            ]);
+
+            exit;
         }
     }
+}
