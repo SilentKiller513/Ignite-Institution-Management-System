@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · IgnITe</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- App styles -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<body>
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="sidebar" id="appSidebar">
+  <div class="brand"><img src="../assets/img/logo.png" alt="IgnITe" class="brand-logo"></div>
+  <span class="role-tag">Administrator</span>
+
+  <a class="nav-link active" href="dashboard.html">
+    <i class="bi bi-grid-1x2"></i> Dashboard
+  </a>
+
+  <div class="nav-section-label">Students</div>
+  <a class="nav-link " href="students-list.html"><i class="bi bi-people"></i> Student List</a>
+  <a class="nav-link " href="students-attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+
+  <div class="nav-section-label">Teachers</div>
+  <a class="nav-link " href="teachers-list.html"><i class="bi bi-person-badge"></i> Teacher List</a>
+
+  <div class="nav-section-label">Courses</div>
+  <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
+  <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
+
+  <div class="nav-section-label">Timetable</div>
+  <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> Timetable</a>
+
+
+  <div class="nav-section-label">Payments</div>
+  <a class="nav-link " href="payments.html"><i class="bi bi-credit-card"></i> Payments</a>
+  <a class="nav-link " href="payments-fee-packages.html"><i class="bi bi-box-seam"></i> Fee Packages</a>
+
+  <div class="nav-section-label">Feedback &amp; Complaints</div>
+  <a class="nav-link " href="feedback.html"><i class="bi bi-chat-square-text"></i> Feedback</a>
+  <a class="nav-link " href="complaints.html"><i class="bi bi-flag"></i> Complaints</a>
+
+  <div class="nav-section-label">Notifications</div>
+  <a class="nav-link " href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a>
+  <a class="nav-link " href="notifications.html"><i class="bi bi-bell"></i> Notifications</a>
+
+  <div class="nav-section-label">Reports</div>
+  <a class="nav-link " href="reports.html"><i class="bi bi-bar-chart"></i> Reports</a>
+
+  <div class="nav-section-label">Settings</div>
+  <a class="nav-link " href="settings.html"><i class="bi bi-gear-wide-connected"></i> Settings</a>
+  <a class="nav-link " href="profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+  <a class="nav-link" href="../login.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+</nav>
+
+  <div class="main-col">
+    <div class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm d-lg-none" id="sidebarToggle" aria-label="Toggle menu">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="search-box d-none d-md-flex">
+      <i class="bi bi-search text-secondary"></i>
+      <input type="text" placeholder="Search students, courses, invoices…">
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-2">
+    <a href="#" class="icon-btn" title="Notifications">
+      <i class="bi bi-bell"></i>
+      <span class="dot-badge"></span>
+    </a>
+    <a href="#" class="icon-btn" title="Messages">
+      <i class="bi bi-envelope"></i>
+    </a>
+    <div class="dropdown">
+      <a href="#" class="d-flex align-items-center gap-2 text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+        <div class="avatar">SP</div>
+        <div class="d-none d-md-block">
+          <div class="fw-semibold small text-dark">Sanjeewan Perera</div>
+          <div class="text-secondary" style="font-size:.72rem;">Administrator</div>
+        </div>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Account Settings</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="../login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+    <div class="page-body">
+      <div class="breadcrumb-bar">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <div class="crumbs">Dashboard</div>
+        </div>
+        <a href="students-list.html" class="btn btn-brand btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Student</a>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="stat-icon bg-tint-ink"><i class="bi bi-people"></i></div>
+              <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>4.2%</span>
+            </div>
+            <div class="stat-value">1,248</div>
+            <div class="stat-label">Total Students</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="stat-icon bg-tint-teal"><i class="bi bi-person-badge"></i></div>
+              <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>1.1%</span>
+            </div>
+            <div class="stat-value">86</div>
+            <div class="stat-label">Total Teachers</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="stat-icon bg-tint-amber"><i class="bi bi-journal-bookmark"></i></div>
+              <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>2.6%</span>
+            </div>
+            <div class="stat-value">42</div>
+            <div class="stat-label">Active Courses</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="stat-icon bg-tint-amber"><i class="bi bi-cash-stack"></i></div>
+              <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>6.4%</span>
+            </div>
+            <div class="stat-value">Rs. 612,000</div>
+            <div class="stat-label">Total Revenue (this term)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7">
+          <div class="panel h-100">
+            <span class="panel-title">Student Enrollment Trend</span>
+            <div class="chart-box sm"><canvas id="enrollmentChart"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel h-100">
+            <span class="panel-title">Payment Analysis</span>
+            <div class="chart-box sm"><canvas id="revenueChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7">
+          <div class="panel h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="panel-title mb-0">Recent Student Registrations</span>
+              <a href="students-list.html" class="small">View all</a>
+            </div>
+            <div class="table-card">
+              <table class="table mb-0">
+                <thead><tr><th>Student</th><th>Course</th><th>Joined</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Nadeesha Fernando</td><td>Grade 10</td><td>28 Jul 2026</td><td><span class="badge-status active">Active</span></td></tr>
+                  <tr><td>Kasun Jayasuriya</td><td>A/L Science</td><td>27 Jul 2026</td><td><span class="badge-status pending">Pending</span></td></tr>
+                  <tr><td>Ishara Wickrama</td><td>O/Level</td><td>25 Jul 2026</td><td><span class="badge-status active">Active</span></td></tr>
+                  <tr><td>Tharindu Silva</td><td>A/L Science</td><td>22 Jul 2026</td><td><span class="badge-status inactive">Inactive</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel h-100">
+            <span class="panel-title">Recent Complaints</span>
+            <ul class="list-unstyled mb-3">
+              <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <div>
+                  <div class="fw-semibold small">Timetable clash — Batch 12</div>
+                  <div class="text-secondary" style="font-size:.78rem;">Reported by Kasun J. · 2 days ago</div>
+                </div>
+                <span class="badge-status pending">Open</span>
+              </li>
+              <li class="d-flex justify-content-between align-items-center py-2">
+                <div>
+                  <div class="fw-semibold small">Payment not reflected</div>
+                  <div class="text-secondary" style="font-size:.78rem;">Reported by Ishara W. · 3 days ago</div>
+                </div>
+                <span class="badge-status pending">Open</span>
+              </li>
+            </ul>
+            <a href="complaints.html" class="small d-block mb-3">View all complaints</a>
+            <span class="panel-title">Pending Payments</span>
+            <ul class="list-unstyled mb-0">
+              <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <div>
+                  <div class="fw-semibold small">Tharindu Silva — Algorithms</div>
+                  <div class="text-secondary" style="font-size:.78rem;">Rs. 4,500 &middot; Manual receipt awaiting review</div>
+                </div>
+                <span class="badge-status pending">Verify</span>
+              </li>
+              <li class="d-flex justify-content-between align-items-center py-2">
+                <div>
+                  <div class="fw-semibold small">Ishara Wickrama — Chemistry</div>
+                  <div class="text-secondary" style="font-size:.78rem;">Rs. 3,800 &middot; Overdue 5 days</div>
+                </div>
+                <span class="badge-status inactive">Overdue</span>
+              </li>
+            </ul>
+            <a href="payments.html" class="small d-block mt-2">View outstanding fees</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="panel h-100">
+            <span class="panel-title">Today's Classes</span>
+            <div class="table-card">
+              <table class="table mb-0">
+                <thead><tr><th>Time</th><th>Course</th><th>Teacher</th><th>Room</th></tr></thead>
+                <tbody>
+                  <tr><td>08:30</td><td>Combined Mathematics</td><td>Mr. D. Perera</td><td>Room 4B</td></tr>
+                  <tr><td>10:00</td><td>Mathematics</td><td>Ms. R. Gunasekara</td><td>Room 2A</td></tr>
+                  <tr><td>13:00</td><td>Physics</td><td>Mr. N. Alwis</td><td>Lab 1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="panel h-100">
+            <span class="panel-title">Fee Collection Snapshot</span>
+            <div class="d-flex flex-column gap-3 mt-2">
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>Collected</span><span class="fw-semibold">Rs. 612,000</span></div>
+                <div class="progress" style="height:8px;"><div class="progress-bar" style="width:78%; background:var(--teal);"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>Outstanding</span><span class="fw-semibold">Rs. 84,500</span></div>
+                <div class="progress" style="height:8px;"><div class="progress-bar" style="width:12%; background:var(--coral);"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>Pending Verification</span><span class="fw-semibold">Rs. 21,000</span></div>
+                <div class="progress" style="height:8px;"><div class="progress-bar" style="width:10%; background:var(--amber);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="app-footer">
+        <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
+        <div class="app-footer-links">
+          <a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About Us</a>
+          <a href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+          <a href="../index.html">Public Site</a>
+        </div>
+      </footer>
+
+
+    </div>
+  </div>
+
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title font-display">About IgnITe</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <p class="text-secondary">IgnITe is a single, dependable home for admissions, timetables, assignments, attendance, and fee collection — built for tuition centres and small institutes.</p>
+          <p class="text-secondary mb-0">We work with staff and students every day to keep the day-to-day organised and transparent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title font-display">Contact Us</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <ul class="list-unstyled small text-secondary mb-0">
+            <li class="mb-2 d-flex gap-2"><i class="bi bi-geo-alt mt-1"></i><span>123 Galle Road, Colombo, Sri Lanka</span></li>
+            <li class="mb-2 d-flex gap-2"><i class="bi bi-envelope mt-1"></i><a href="mailto:hello@ignite-ems.com">hello@ignite-ems.com</a></li>
+            <li class="mb-0 d-flex gap-2"><i class="bi bi-telephone mt-1"></i><a href="tel:+94112345678">+94 11 234 5678</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+  <!-- Bootstrap 5 JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var inkColor = '#1F2A37', amber = '#E8A33D', teal = '#2E8B82', coral = '#C25142';
+
+      new Chart(document.getElementById('enrollmentChart'), {
+        type: 'line',
+        data: {
+          labels: ['Mar','Apr','May','Jun','Jul','Aug'],
+          datasets: [{
+            label: 'New Enrollments',
+            data: [62, 78, 71, 95, 108, 124],
+            borderColor: inkColor,
+            backgroundColor: 'rgba(31,42,55,0.08)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } }
+        }
+      });
+
+      new Chart(document.getElementById('revenueChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Collected', 'Outstanding', 'Pending Verification'],
+          datasets: [{
+            data: [612000, 84500, 21000],
+            backgroundColor: [teal, coral, amber],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          cutout: '65%'
+        }
+      });
+    });
+  </script>
+</body>
+</html>
