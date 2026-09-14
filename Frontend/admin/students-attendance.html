@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance · IgnITe</title>
+
+  <!-- Bootstrap-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- App styles -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="sidebar" id="appSidebar">
+  <div class="brand"><img src="../assets/img/logo.png" alt="IgnITe" class="brand-logo"></div>
+  <span class="role-tag">Administrator</span>
+
+  <a class="nav-link " href="dashboard.html">
+    <i class="bi bi-grid-1x2"></i> Dashboard
+  </a>
+
+  <div class="nav-section-label">Students</div>
+  <a class="nav-link " href="students-list.html"><i class="bi bi-people"></i> Student List</a>
+  <a class="nav-link active" href="students-attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+
+  <div class="nav-section-label">Teachers</div>
+  <a class="nav-link " href="teachers-list.html"><i class="bi bi-person-badge"></i> Teacher List</a>
+
+  <div class="nav-section-label">Courses</div>
+  <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
+  <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
+
+  <div class="nav-section-label">Timetable</div>
+  <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> Timetable</a>
+
+
+  <div class="nav-section-label">Payments</div>
+  <a class="nav-link " href="payments.html"><i class="bi bi-credit-card"></i> Payments</a>
+  <a class="nav-link " href="payments-fee-packages.html"><i class="bi bi-box-seam"></i> Fee Packages</a>
+
+  <div class="nav-section-label">Feedback &amp; Complaints</div>
+  <a class="nav-link " href="feedback.html"><i class="bi bi-chat-square-text"></i> Feedback</a>
+  <a class="nav-link " href="complaints.html"><i class="bi bi-flag"></i> Complaints</a>
+
+  <div class="nav-section-label">Notifications</div>
+  <a class="nav-link " href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a>
+  <a class="nav-link " href="notifications.html"><i class="bi bi-bell"></i> Notifications</a>
+
+  <div class="nav-section-label">Reports</div>
+  <a class="nav-link " href="reports.html"><i class="bi bi-bar-chart"></i> Reports</a>
+
+  <div class="nav-section-label">Settings</div>
+  <a class="nav-link " href="settings.html"><i class="bi bi-gear-wide-connected"></i> Settings</a>
+  <a class="nav-link " href="profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+  <a class="nav-link" href="../login.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+</nav>
+
+  <div class="main-col">
+    <div class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm d-lg-none" id="sidebarToggle" aria-label="Toggle menu">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="search-box d-none d-md-flex">
+      <i class="bi bi-search text-secondary"></i>
+      <input type="text" placeholder="Search students, courses, invoices…">
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-2">
+    <a href="#" class="icon-btn" title="Notifications">
+      <i class="bi bi-bell"></i>
+      <span class="dot-badge"></span>
+    </a>
+    <a href="#" class="icon-btn" title="Messages">
+      <i class="bi bi-envelope"></i>
+    </a>
+    <div class="dropdown">
+      <a href="#" class="d-flex align-items-center gap-2 text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+        <div class="avatar">SP</div>
+        <div class="d-none d-md-block">
+          <div class="fw-semibold small text-dark">Sanjeewan Perera</div>
+          <div class="text-secondary" style="font-size:.72rem;">Administrator</div>
+        </div>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Account Settings</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="../login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+    <div class="page-body">
+      <div class="breadcrumb-bar">
+        <div>
+          <h1>Student Attendance</h1>
+          <div class="crumbs"><a href="dashboard.html">Dashboard</a> / Students / Attendance</div>
+        </div>
+        <a href="#" id="btnMarkAttendance" class="btn btn-brand btn-sm" data-bs-toggle="modal" data-bs-target="#attendanceModal"><i class="bi bi-plus-lg me-1"></i>Mark Attendance</a>
+      </div>
+
+      <div class="panel mb-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <input type="text" class="form-control form-control-sm" id="attendanceSearch" placeholder="Search...">
+          </div>
+          <div class="col-md-3">
+            <select class="form-select form-select-sm" id="attendanceStatusFilter">
+              <option value="">All Status</option>
+              <option value="active">Present</option>
+              <option value="inactive">Absent</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-outline-brand btn-sm w-100" id="attendanceFilterBtn"><i class="bi bi-funnel me-1"></i>Filter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="table mb-0" id="attendanceTable">
+          <thead><tr><th>Date</th><th>Student</th><th>Course</th><th>Status</th><th class='text-end'>Actions</th></tr></thead>
+          <tbody>
+            <tr data-status="active" data-row-label="Nadeesha Fernando's attendance record"><td>02 Aug 2026</td><td>Nadeesha Fernando</td><td>Combined Mathematics</td><td><span class="badge-status active">Present</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
+<tr data-status="inactive" data-row-label="Kasun Jayasuriya's attendance record"><td>02 Aug 2026</td><td>Kasun Jayasuriya</td><td>Combined Mathematics</td><td><span class="badge-status inactive">Absent</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
+<tr data-status="active" data-row-label="Ishara Wickrama's attendance record"><td>02 Aug 2026</td><td>Ishara Wickrama</td><td>Combined Mathematics</td><td><span class="badge-status active">Present</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-secondary small" id="attendanceCount">Showing 3 of 3 records</span>
+        <nav><ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled"><a class="page-link" href="#">Prev</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">Next</a></li>
+        </ul></nav>
+      </div>
+      <footer class="app-footer">
+        <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
+        <div class="app-footer-links">
+          <a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About Us</a>
+          <a href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+          <a href="../index.html">Public Site</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title font-display">About IgnITe</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <p class="text-secondary">IgnITe is a single, dependable home for admissions, timetables, assignments, attendance, and fee collection — built for tuition centres and small institutes.</p>
+          <p class="text-secondary mb-0">We work with staff and students every day to keep the day-to-day organised and transparent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title font-display">Contact Us</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <ul class="list-unstyled small text-secondary mb-0">
+            <li class="mb-2 d-flex gap-2"><i class="bi bi-geo-alt mt-1"></i><span>123 Galle Road, Colombo, Sri Lanka</span></li>
+            <li class="mb-2 d-flex gap-2"><i class="bi bi-envelope mt-1"></i><a href="mailto:hello@ignite-ems.com">hello@ignite-ems.com</a></li>
+            <li class="mb-0 d-flex gap-2"><i class="bi bi-telephone mt-1"></i><a href="tel:+94112345678">+94 11 234 5678</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mark Attendance modal: pick course + batch, then tick present/absent per student -->
+  <div class="modal fade" id="attendanceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display">Mark Attendance</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="attendanceForm">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Course</label>
+                <select class="form-select" id="attendanceCourse">
+                  <option value="Combined Mathematics">Combined Mathematics (A/L Science)</option>
+                  <option value="Mathematics">Mathematics (O/Level)</option>
+                  <option value="Physics">Physics (A/L Science)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Batch</label>
+                <select class="form-select" id="attendanceBatch">
+                  <option value="Batch 09">Batch 09</option>
+                  <option value="Batch 12">Batch 12</option>
+                  <option value="Batch 14">Batch 14</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline-brand btn-sm mb-3" id="btnLoadRoster"><i class="bi bi-people me-1"></i>Load Students</button>
+            <div id="rosterList" class="table-card mb-3" style="display:none;">
+              <table class="table mb-0">
+                <thead><tr><th>Student</th><th style="width:160px;">Attendance</th></tr></thead>
+                <tbody id="rosterBody"></tbody>
+              </table>
+            </div>
+            <div class="d-flex gap-2 justify-content-end mt-2">
+              <button type="button" class="btn btn-outline-brand px-4" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-brand px-4" id="btnSaveAttendance" disabled>Save Attendance</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+  <!-- Bootstrap 5 JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/script.js"></script>
+  <script>
+  (function () {
+    var tbody = document.querySelector('#attendanceTable tbody');
+    var countEl = document.getElementById('attendanceCount');
+    Ignite.bindTableFilter({
+      searchInput: document.getElementById('attendanceSearch'),
+      statusSelect: document.getElementById('attendanceStatusFilter'),
+      filterBtn: document.getElementById('attendanceFilterBtn'),
+      tbody: tbody, countEl: countEl
+    });
+    Ignite.bindDelete(tbody, countEl);
+
+    var ROSTER = {
+      'Batch 09': ['Ishara Wickrama', 'Sanduni Perera'],
+      'Batch 12': ['Nadeesha Fernando', 'Ruwan Bandara'],
+      'Batch 14': ['Kasun Jayasuriya', 'Tharindu Silva']
+    };
+
+    var rosterList = document.getElementById('rosterList');
+    var rosterBody = document.getElementById('rosterBody');
+    var saveBtn = document.getElementById('btnSaveAttendance');
+
+    document.getElementById('btnLoadRoster').addEventListener('click', function () {
+      var batch = document.getElementById('attendanceBatch').value;
+      var students = ROSTER[batch] || [];
+      rosterBody.innerHTML = students.map(function (name) {
+        return '<tr><td>' + name + '</td><td>' +
+          '<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="att-' + name.replace(/\s+/g, '') + '" value="Present" checked><label class="form-check-label small">Present</label></div>' +
+          '<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="att-' + name.replace(/\s+/g, '') + '" value="Absent"><label class="form-check-label small">Absent</label></div>' +
+          '</td></tr>';
+      }).join('');
+      rosterList.style.display = students.length ? '' : 'none';
+      saveBtn.disabled = students.length === 0;
+    });
+
+    document.getElementById('attendanceForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var course = document.getElementById('attendanceCourse').value;
+      var today = new Date();
+      var dateStr = String(today.getDate()).padStart(2, '0') + ' ' +
+        today.toLocaleString('en-US', { month: 'short' }) + ' ' + today.getFullYear();
+      rosterBody.querySelectorAll('tr').forEach(function (row) {
+        var name = row.children[0].textContent.trim();
+        var checked = row.querySelector('input[type=radio]:checked');
+        var status = checked ? checked.value : 'Present';
+        var statusClass = status === 'Present' ? 'active' : 'inactive';
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-status', statusClass);
+        tr.setAttribute('data-row-label', name + "'s attendance record");
+        tr.innerHTML = '<td>' + dateStr + '</td><td>' + name + '</td><td>' + course + '</td>' +
+          '<td><span class="badge-status ' + statusClass + '">' + status + '</span></td>' +
+          '<td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-row"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td>';
+        tbody.appendChild(tr);
+      });
+      Ignite.updateCount(tbody, countEl);
+      bootstrap.Modal.getInstance(document.getElementById('attendanceModal')).hide();
+      rosterList.style.display = 'none';
+      rosterBody.innerHTML = '';
+      saveBtn.disabled = true;
+    });
+  })();
+  </script>
+</body>
+</html>
