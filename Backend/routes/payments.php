@@ -1,50 +1,108 @@
 <?php
-    require_once __DIR__ . "/../config/database.php";
-    require_once __DIR__ . "/../controller/PaymentController.php";
 
-    header("Content-Type: application/json");
+AuthMiddleware::check();
 
-    $controller = new PaymentController($pdo);
+$action = $_GET["action"] ?? "";
 
-    $method = $_SERVER["REQUEST_METHOD"];
+switch ($action) {
 
-    $uri = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
+    case "packages":
+        $controller->packages();
+        break;
 
-    $uri = trim($uri, "/");
+    case "create-package":
+        RoleMiddleware::allow(["Admininstrator"]);
+        $controller->createPackage();
+        break;
 
-    $parts = explode("/", $uri);
+    case "update-package":
+        RoleMiddleware::allow(["Administrator"]);
+        $controller->updatePackage(
+            (int) $_GET["id"]
+        );
+        break;
 
-    if ($method === "GET" && count($parts) === 3){
-        $controller->getAll();
-    }
-    elseif ($method === "GET" && count($parts) === 4){
-        $id = $parts[3];
+    case "delete-package":
+        RoleMiddleware::allow(["Administrator"]);
+        $controller->deletePackage(
+            (int) $_GET["id"]
+        );
+        break;
 
-        $controller->getById($id);
-    }
-    elseif ($method === "GET" && count($parts) === 5 && $parts[3] === "student"){
-        $studentId = $parts[4];
 
-        $controller->getByStudent($studentId);
-    }
-    elseif ($method === "POST" && count($parts) === 3){
-        $controller->create();
-    }
-    elseif ($method ===  "PUT" && count($parts) === 4){
-        $id = $parts[3];
-        
-        $controller->update($id);
-    }
-    elseif ($method === "DELETE" && count($parts) === 4){
-        $id = $parts[3];
+    case "payments":
+        RoleMiddleware::allow([
+            "Administrator",
+            "Student"
+        ]);
+        $controller->payments();
+        break;
 
-        $controller->delete($id);
-    }
-    else{
+    case "student-payments":
+        $controller->studentPayments(
+            (int) $_GET["student_id"]
+        );
+        break;
+
+    case "create-payment":
+        RoleMiddleware::allow([
+            "Administrator",
+            "Student"
+        ]);
+        $controller->createPayment();
+        break;
+
+    case "update-payment":
+        RoleMiddleware::allow(["Administrator"]);
+        $controller->updatePayment(
+            (int) $_GET["id"]
+        );
+        break;
+
+
+    case "invoices":
+        $controller->invoices();
+        break;
+
+    case "create-invoice":
+        RoleMiddleware::allow(["Administrator"]);
+        $controller->createInvoice();
+        break;
+
+
+    case "complaints":
+        $controller->complaints();
+        break;
+
+    case "student-complaints":
+        $controller->studentComplaints(
+            (int) $_GET["student_id"]
+        );
+        break;
+
+    case "create-complaint":
+        RoleMiddleware::allow(["Student"]);
+        $controller->createComplaint();
+        break;
+
+    case "respond-complaint":
+        RoleMiddleware::allow([
+            "Administrator",
+            "Teacher"
+        ]);
+        $controller->respondComplaint(
+            (int) $_GET["id"]
+        );
+        break;
+
+
+    default:
+
         http_response_code(404);
 
         echo json_encode([
             "success" => false,
-            "message" => "Endpoint not found"
+            "message" =>
+                "Payment action not found"
         ]);
-    }
+}
