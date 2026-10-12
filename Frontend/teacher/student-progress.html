@@ -25,7 +25,7 @@
 
   <a class="nav-link " href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
   <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
-  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Courses</a>
+  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Classes</a>
   <a class="nav-link " href="assignments.html"><i class="bi bi-list-task"></i> Assignments</a>
   <a class="nav-link active" href="student-progress.html"><i class="bi bi-graph-up"></i> Student Progress</a>
   <a class="nav-link " href="attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
@@ -95,37 +95,10 @@
         </div>
         
       </div>
-<div class="row g-4">
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="sp-maths" style="cursor:pointer;">
-            <div class="course-cover cover-tint-1"><i class="bi bi-calculator"></i></div>
-            <div class="course-body"><div class="course-title">Combined Mathematics</div><div class="course-meta">34 students</div></div>
-          </div>
-          <div class="panel mt-2 collapse" id="sp-maths" style="border-color:var(--amber);">
-            <span class="panel-title">Student Performance — Combined Mathematics</span>
-            <div class="table-card"><table class="table mb-0"><thead><tr><th>Student</th><th>Assignments Done</th><th>Avg. Grade</th><th>Overall</th></tr></thead><tbody><tr><td>Nadeesha Fernando</td><td>3/3</td><td>A-</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:88%;"></span></div><span class="small text-secondary">88%</span></div></td></tr><tr><td>Kasun Jayawardena</td><td>2/3</td><td>B+</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:74%;"></span></div><span class="small text-secondary">74%</span></div></td></tr><tr><td>Ishara Perera</td><td>3/3</td><td>A</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:93%;"></span></div><span class="small text-secondary">93%</span></div></td></tr></tbody></table></div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="sp-algo" style="cursor:pointer;">
-            <div class="course-cover cover-tint-2"><i class="bi bi-code-slash"></i></div>
-            <div class="course-body"><div class="course-title">Algorithms &amp; Data Structures</div><div class="course-meta">28 students</div></div>
-          </div>
-          <div class="panel mt-2 collapse" id="sp-algo" style="border-color:var(--amber);">
-            <span class="panel-title">Student Performance — Algorithms &amp; Data Structures</span>
-            <div class="table-card"><table class="table mb-0"><thead><tr><th>Student</th><th>Assignments Done</th><th>Avg. Grade</th><th>Overall</th></tr></thead><tbody><tr><td>Nadeesha Fernando</td><td>2/2</td><td>A-</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:85%;"></span></div><span class="small text-secondary">85%</span></div></td></tr><tr><td>Tharindu Silva</td><td>1/2</td><td>C+</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:61%;"></span></div><span class="small text-secondary">61%</span></div></td></tr></tbody></table></div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="sp-db" style="cursor:pointer;">
-            <div class="course-cover cover-tint-1"><i class="bi bi-database"></i></div>
-            <div class="course-body"><div class="course-title">Database Systems</div><div class="course-meta">22 students</div></div>
-          </div>
-          <div class="panel mt-2 collapse" id="sp-db" style="border-color:var(--amber);">
-            <span class="panel-title">Student Performance — Database Systems</span>
-            <div class="table-card"><table class="table mb-0"><thead><tr><th>Student</th><th>Assignments Done</th><th>Avg. Grade</th><th>Overall</th></tr></thead><tbody><tr><td>Nadeesha Fernando</td><td>1/1</td><td>A</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:96%;"></span></div><span class="small text-secondary">96%</span></div></td></tr><tr><td>Sanduni Rathnayake</td><td>1/1</td><td>B</td><td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:80%;"></span></div><span class="small text-secondary">80%</span></div></td></tr></tbody></table></div>
-          </div>
-        </div></div>
+<div class="alert alert-danger d-none" id="loadError"></div>
+      <div class="row g-4" id="progressCards">
+        <div class="col-12 text-center text-secondary py-4">Loading…</div>
+      </div>
       <footer class="app-footer">
         <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
         <div class="app-footer-links">
@@ -167,7 +140,163 @@
 </div>
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- html2pdf (PDF export) — report-export.js falls back to the browser's
+       print dialog if this doesn't load, so it's safe to load non-critically. -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
-  
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/report-export.js"></script>
+  <script>
+  (function () {
+    var cardsEl = document.getElementById('progressCards');
+    var loadError = document.getElementById('loadError');
+    var TINTS = ['cover-tint-1', 'cover-tint-2', 'cover-tint-3', 'cover-tint-4'];
+    var progressByClassId = {};
+
+    function pct(n) { return Math.round(n); }
+
+    // Builds the per-student breakdown for one class: for every enrolled
+    // student, how many of the class's assignments they've submitted, and
+    // their average score (as a %) across the ones that have been graded.
+    function loadClassProgress(cls) {
+      return Promise.all([
+        IgniteApi.student.classRoster(cls.class_id),
+        IgniteApi.assignment.list()
+      ]).then(function (results) {
+        var roster = results[0].data || [];
+        var assignments = (results[1].data || []).filter(function (a) {
+          return String(a.class_id) === String(cls.class_id);
+        });
+
+        if (!assignments.length || !roster.length) {
+          return { cls: cls, roster: roster, perStudent: roster.map(function (s) {
+            return { student: s, done: 0, total: assignments.length, avgPct: null };
+          }) };
+        }
+
+        return Promise.all(assignments.map(function (a) {
+          return IgniteApi.assignment.submissions(a.assignment_id).then(function (r) {
+            return { assignment: a, submissions: r.data || [] };
+          }).catch(function () { return { assignment: a, submissions: [] }; });
+        })).then(function (byAssignment) {
+          var perStudent = roster.map(function (s) {
+            var done = 0;
+            var gradedPcts = [];
+
+            byAssignment.forEach(function (row) {
+              var sub = row.submissions.find(function (x) { return String(x.student_id) === String(s.student_id); });
+              if (sub) {
+                done++;
+                if (sub.marks !== null && sub.marks !== undefined && row.assignment.max_marks) {
+                  gradedPcts.push((Number(sub.marks) / Number(row.assignment.max_marks)) * 100);
+                }
+              }
+            });
+
+            var avgPct = gradedPcts.length
+              ? gradedPcts.reduce(function (sum, p) { return sum + p; }, 0) / gradedPcts.length
+              : null;
+
+            return { student: s, done: done, total: assignments.length, avgPct: avgPct };
+          });
+
+          return { cls: cls, roster: roster, perStudent: perStudent };
+        });
+      });
+    }
+
+    function renderCard(progress, index) {
+      var tint = TINTS[index % TINTS.length];
+      var graded = progress.perStudent.filter(function (p) { return p.avgPct !== null; });
+      var overallPct = graded.length
+        ? graded.reduce(function (sum, p) { return sum + p.avgPct; }, 0) / graded.length
+        : null;
+
+      var rowsHtml = progress.perStudent.length
+        ? progress.perStudent.map(function (p) {
+          var barPct = p.avgPct !== null ? pct(p.avgPct) : 0;
+          var scoreLabel = p.avgPct !== null ? pct(p.avgPct) + '%' : '—';
+          return '<tr><td>' + p.student.first_name + ' ' + p.student.last_name + '</td>' +
+            '<td>' + p.done + '/' + p.total + '</td>' +
+            '<td>' + scoreLabel + '</td>' +
+            '<td><div class="d-flex align-items-center gap-2"><div class="progress-thin flex-fill" style="max-width:100px;"><span style="width:' + barPct + '%;"></span></div><span class="small text-secondary">' + barPct + '%</span></div></td></tr>';
+        }).join('')
+        : '<tr><td colspan="4" class="text-center text-secondary py-3">No students enrolled in this class yet.</td></tr>';
+
+      var elId = 'sp-' + progress.cls.class_id;
+
+      return '<div class="col-md-6">' +
+        '<div class="course-card" data-bs-toggle="collapse" data-bs-target="#' + elId + '" style="cursor:pointer;">' +
+          '<div class="course-cover ' + tint + '"><i class="bi bi-mortarboard"></i></div>' +
+          '<div class="course-body"><div class="course-title">' + progress.cls.class_name + '</div>' +
+          '<div class="course-meta">' + progress.roster.length + ' student' + (progress.roster.length === 1 ? '' : 's') +
+            (overallPct !== null ? ' · Avg ' + pct(overallPct) + '%' : '') + '</div></div>' +
+        '</div>' +
+        '<div class="panel mt-2 collapse" id="' + elId + '" style="border-color:var(--amber);">' +
+          '<div class="d-flex justify-content-between align-items-center">' +
+            '<span class="panel-title mb-0">Student Performance — ' + progress.cls.class_name + '</span>' +
+            '<button type="button" class="btn btn-outline-brand btn-sm js-export-class" data-class-id="' + progress.cls.class_id + '"><i class="bi bi-download me-1"></i>Export PDF</button>' +
+          '</div>' +
+          '<div class="table-card"><table class="table mb-0"><thead><tr><th>Student</th><th>Assignments Done</th><th>Avg. Score</th><th>Overall</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function exportClassReport(classId) {
+      var progress = progressByClassId[classId];
+      if (!progress) { return; }
+
+      var rows = progress.perStudent.map(function (p) {
+        return [
+          p.student.first_name + ' ' + p.student.last_name,
+          p.done + '/' + p.total,
+          p.avgPct !== null ? pct(p.avgPct) + '%' : '—'
+        ];
+      });
+
+      IgniteReportExport.exportToPdf({
+        title: 'Student Progress Report',
+        subtitle: progress.cls.class_name,
+        meta: [
+          ['Class', progress.cls.class_name],
+          ['Students', String(progress.roster.length)],
+          ['Generated', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })]
+        ],
+        sections: [{
+          heading: 'Roster Performance',
+          columns: ['Student', 'Assignments Done', 'Avg. Score'],
+          rows: rows
+        }],
+        filename: 'student-progress-' + progress.cls.class_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      });
+    }
+
+    cardsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.js-export-class');
+      if (!btn) { return; }
+      e.stopPropagation();
+      exportClassReport(btn.getAttribute('data-class-id'));
+    });
+
+    IgniteApi.requireAuth(['Teacher']).then(function (user) {
+      return IgniteApi.teacher.classes().then(function (res) {
+        var mine = (res.data || []).filter(function (c) { return String(c.teacher_id) === String(user.teacher_id); });
+
+        if (!mine.length) {
+          cardsEl.innerHTML = '<div class="col-12 text-center text-secondary py-4">You have no classes yet.</div>';
+          return;
+        }
+
+        return Promise.all(mine.map(loadClassProgress)).then(function (results) {
+          results.forEach(function (progress) { progressByClassId[progress.cls.class_id] = progress; });
+          cardsEl.innerHTML = results.map(renderCard).join('');
+        });
+      });
+    }).catch(function (err) {
+      IgniteApi.showError(loadError, err);
+      cardsEl.innerHTML = '';
+    });
+  })();
+  </script>
 </body>
 </html>
