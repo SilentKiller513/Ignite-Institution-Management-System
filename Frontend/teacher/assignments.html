@@ -25,7 +25,7 @@
 
   <a class="nav-link " href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
   <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
-  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Courses</a>
+  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Classes</a>
   <a class="nav-link active" href="assignments.html"><i class="bi bi-list-task"></i> Assignments</a>
   <a class="nav-link " href="student-progress.html"><i class="bi bi-graph-up"></i> Student Progress</a>
   <a class="nav-link " href="attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
@@ -189,10 +189,37 @@
               </div>
             </div>
             <label class="form-label small fw-semibold">Instructions</label>
-            <textarea class="form-control" name="description" rows="3" placeholder="Assignment brief for students…"></textarea>
+            <textarea class="form-control mb-3" name="description" rows="3" placeholder="Assignment brief for students…"></textarea>
+
+            <label class="form-label small fw-semibold">Attach Materials <span class="text-secondary fw-normal">(optional — from this class's lessons)</span></label>
+            <div class="border rounded p-2" id="assignMaterialsList" style="max-height:150px;overflow-y:auto;">
+              <p class="text-secondary small mb-0">Choose a class above to see its materials.</p>
+            </div>
           </form>
         </div>
         <div class="modal-footer"><button class="btn btn-outline-brand" data-bs-dismiss="modal">Cancel</button><button class="btn btn-brand" id="assignSubmitBtn" form="createAssignForm" type="submit">Publish Assignment</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- View & Grade Submissions modal -->
+  <div class="modal fade" id="gradeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display" id="gradeModalTitle">Submissions</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="gradeError"></div>
+          <div id="gradeMaterials" class="small text-secondary mb-3"></div>
+          <div class="table-card">
+            <table class="table mb-0 align-middle">
+              <thead><tr><th>Student</th><th>Submission</th><th>Status</th><th style="width:140px;">Marks</th><th class="text-end">Action</th></tr></thead>
+              <tbody id="gradeBody"><tr><td colspan="5" class="text-center text-secondary py-4">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -206,7 +233,14 @@
     var loadError = document.getElementById('assignmentsLoadError');
     var classSelect = document.getElementById('assignClassSelect');
     var classesById = {};
+    var assignmentsById = {};
     var currentUser = null;
+
+    var gradeModalEl = document.getElementById('gradeModal');
+    var gradeModal = new bootstrap.Modal(gradeModalEl);
+    var gradeBody = document.getElementById('gradeBody');
+    var gradeMaterialsEl = document.getElementById('gradeMaterials');
+    var gradeError = document.getElementById('gradeError');
 
     function fmtDate(s) {
       if (!s) return '—';
@@ -238,6 +272,7 @@
           return;
         }
         items.forEach(function (a) {
+          assignmentsById[a.assignment_id] = a;
           var cls = classesById[a.class_id];
           var tr = document.createElement('tr');
           tr.setAttribute('data-id', a.assignment_id);
@@ -246,7 +281,10 @@
             '<td>' + (a.class_name || (cls ? cls.class_name : ('#' + a.class_id))) + '</td>' +
             '<td>' + fmtDate(a.due_date) + '</td>' +
             '<td><span class="badge-status ' + (a.status || 'draft').toLowerCase() + '">' + (a.status || 'Draft') + '</span></td>' +
-            '<td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-assign"><i class="bi bi-trash"></i></a></td>';
+            '<td class="text-end">' +
+              '<a href="#" class="btn btn-sm btn-outline-brand me-1 js-grade-assign" title="View &amp; grade submissions"><i class="bi bi-check2-square"></i></a>' +
+              '<a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-assign" title="Delete"><i class="bi bi-trash"></i></a>' +
+            '</td>';
           tbody.appendChild(tr);
         });
       }).catch(function (err) {
@@ -257,19 +295,121 @@
     }
 
     tbody.addEventListener('click', function (e) {
-      var btn = e.target.closest('.js-delete-assign');
-      if (!btn) return;
-      e.preventDefault();
-      var row = btn.closest('tr');
-      var id = row.getAttribute('data-id');
+      var delBtn = e.target.closest('.js-delete-assign');
+      var gradeBtn = e.target.closest('.js-grade-assign');
+      var row = e.target.closest('tr');
+      var id = row ? row.getAttribute('data-id') : null;
       if (!id) return;
-      if (!window.confirm('Delete this assignment? This action cannot be undone.')) return;
-      IgniteApi.assignment.remove(id).then(function () {
-        loadAssignments();
+
+      if (delBtn) {
+        e.preventDefault();
+        if (!window.confirm('Delete this assignment? This action cannot be undone.')) return;
+        IgniteApi.assignment.remove(id).then(function () {
+          loadAssignments();
+        }).catch(function (err) {
+          loadError.textContent = 'Delete failed: ' + err.message;
+          loadError.classList.remove('d-none');
+        });
+        return;
+      }
+
+      if (gradeBtn) {
+        e.preventDefault();
+        openGradeModal(id);
+      }
+    });
+
+    function fmtMaterialChip(m) {
+      var label = m.title + ' (' + m.material_type + ')';
+      return m.file_path
+        ? '<a href="' + m.file_path + '" target="_blank" rel="noopener" class="badge-status pending me-1 text-decoration-none">' + label + '</a>'
+        : '<span class="badge-status pending me-1">' + label + '</span>';
+    }
+
+    function openGradeModal(assignmentId) {
+      var a = assignmentsById[assignmentId];
+      if (!a) return;
+
+      gradeError.classList.add('d-none');
+      document.getElementById('gradeModalTitle').textContent = a.title + ' — Submissions';
+      gradeBody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">Loading…</td></tr>';
+      gradeMaterialsEl.innerHTML = '';
+      gradeModal.show();
+
+      Promise.all([
+        IgniteApi.student.classRoster(a.class_id),
+        IgniteApi.assignment.submissions(assignmentId),
+        IgniteApi.assignment.materials(assignmentId).catch(function () { return { data: [] }; })
+      ]).then(function (results) {
+        var roster = results[0].data || [];
+        var submissions = results[1].data || [];
+        var materials = results[2].data || [];
+
+        gradeMaterialsEl.innerHTML = materials.length
+          ? ('<span class="fw-semibold me-2">Attached materials:</span>' + materials.map(fmtMaterialChip).join(''))
+          : '<span class="text-secondary">No materials attached to this assignment.</span>';
+
+        var byStudent = {};
+        submissions.forEach(function (s) { byStudent[String(s.student_id)] = s; });
+
+        if (!roster.length) {
+          gradeBody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">No students enrolled in this class yet.</td></tr>';
+          return;
+        }
+
+        gradeBody.innerHTML = roster.map(function (st) {
+          var sub = byStudent[String(st.student_id)];
+          var name = st.first_name + ' ' + st.last_name;
+
+          if (!sub) {
+            return '<tr><td>' + name + '</td><td class="text-secondary">Not submitted</td><td><span class="badge-status pending">Pending</span></td><td>—</td><td class="text-end">—</td></tr>';
+          }
+
+          var link = sub.file_path
+            ? '<a href="' + sub.file_path + '" target="_blank" rel="noopener">View file</a>'
+            : '<span class="text-secondary">No file attached</span>';
+
+          var statusClass = sub.status === 'Graded' || sub.status === 'Returned' ? 'active' : 'pending';
+
+          return '<tr data-submission="' + sub.submission_id + '">' +
+            '<td>' + name + '</td>' +
+            '<td>' + link + '</td>' +
+            '<td><span class="badge-status ' + statusClass + '">' + sub.status + '</span></td>' +
+            '<td><input type="number" class="form-control form-control-sm js-marks" min="0" max="' + (a.max_marks || 100) + '" value="' + (sub.marks != null ? sub.marks : '') + '" placeholder="/' + (a.max_marks || '') + '"></td>' +
+            '<td class="text-end"><button class="btn btn-sm btn-brand js-save-grade">Save</button></td>' +
+            '</tr>';
+        }).join('');
       }).catch(function (err) {
-        loadError.textContent = 'Delete failed: ' + err.message;
-        loadError.classList.remove('d-none');
+        IgniteApi.showError(gradeError, err);
+        gradeBody.innerHTML = '';
       });
+    }
+
+    gradeBody.addEventListener('click', function (e) {
+      var btn = e.target.closest('.js-save-grade');
+      if (!btn) return;
+      var row = btn.closest('tr');
+      var submissionId = row.getAttribute('data-submission');
+      var marksInput = row.querySelector('.js-marks');
+      var marks = marksInput.value;
+
+      if (marks === '') {
+        IgniteApi.showError(gradeError, new Error('Enter a mark before saving.'));
+        return;
+      }
+
+      btn.disabled = true;
+
+      IgniteApi.assignment.grade(submissionId, {
+        marks: marks,
+        status: 'Graded'
+      }).then(function () {
+        var badge = row.querySelector('.badge-status');
+        badge.className = 'badge-status active';
+        badge.textContent = 'Graded';
+      }).catch(function (err) {
+        IgniteApi.showError(gradeError, err);
+      }).finally(function () { btn.disabled = false; });
     });
 
     IgniteApi.auth.me().then(function (res) { currentUser = res.user; });
@@ -280,11 +420,34 @@
     var formError = document.getElementById('assignFormError');
     var submitBtn = document.getElementById('assignSubmitBtn');
     var modalEl = document.getElementById('createAssignModal');
+    var assignMaterialsList = document.getElementById('assignMaterialsList');
 
     modalEl.addEventListener('show.bs.modal', function () {
       form.reset();
       formError.classList.add('d-none');
       form.classList.remove('was-validated');
+      assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Choose a class above to see its materials.</p>';
+    });
+
+    classSelect.addEventListener('change', function () {
+      var classId = classSelect.value;
+      if (!classId) {
+        assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Choose a class above to see its materials.</p>';
+        return;
+      }
+      assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Loading materials…</p>';
+      IgniteApi.course.allMaterials(classId).then(function (res) {
+        var materials = res.data || [];
+        if (!materials.length) {
+          assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">This class has no materials uploaded yet.</p>';
+          return;
+        }
+        assignMaterialsList.innerHTML = materials.map(function (m) {
+          return '<div class="form-check"><input class="form-check-input js-assign-material" type="checkbox" value="' + m.material_id + '" id="am-' + m.material_id + '"><label class="form-check-label small" for="am-' + m.material_id + '">' + m.title + ' <span class="text-secondary">(' + m.material_type + (m.lesson_title ? ' · ' + m.lesson_title : '') + ')</span></label></div>';
+        }).join('');
+      }).catch(function () {
+        assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Could not load this class\'s materials.</p>';
+      });
     });
 
     form.addEventListener('submit', function (e) {
@@ -303,6 +466,11 @@
 
       submitBtn.disabled = true;
 
+      var materialIds = Array.prototype.map.call(
+        assignMaterialsList.querySelectorAll('.js-assign-material:checked'),
+        function (cb) { return cb.value; }
+      );
+
       IgniteApi.assignment.create({
         class_id: classId,
         teacher_id: teacherId,
@@ -311,7 +479,8 @@
         issue_date: form.issue_date.value,
         due_date: form.due_date.value,
         max_marks: form.max_marks.value,
-        status: form.status.value
+        status: form.status.value,
+        material_ids: materialIds
       }).then(function () {
         bootstrap.Modal.getOrCreateInstance(modalEl).hide();
         loadAssignments();
