@@ -45,6 +45,13 @@ switch ($action) {
         break;
 
 
+    case "materials":
+        $controller->materials(
+            (int) $_GET["assignment_id"]
+        );
+        break;
+
+
     case "submissions":
         $controller->submissions(
             (int) $_GET["assignment_id"]
