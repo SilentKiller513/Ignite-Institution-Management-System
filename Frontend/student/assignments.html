@@ -21,14 +21,15 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 <nav class="sidebar" id="appSidebar">
   <div class="brand"><img src="../assets/img/logo.png" alt="IgnITe" class="brand-logo"></div>
-  <span class="role-tag">Teacher</span>
+  <span class="role-tag">Student</span>
 
   <a class="nav-link " href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
-  <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
   <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Classes</a>
+  <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
   <a class="nav-link active" href="assignments.html"><i class="bi bi-list-task"></i> Assignments</a>
-  <a class="nav-link " href="student-progress.html"><i class="bi bi-graph-up"></i> Student Progress</a>
-  <a class="nav-link " href="attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+  <a class="nav-link " href="my-progress.html"><i class="bi bi-graph-up"></i> My Progress</a>
+  <a class="nav-link " href="payments.html"><i class="bi bi-credit-card"></i> Payments</a>
+  <a class="nav-link " href="feedback.html"><i class="bi bi-chat-square-text"></i> Feedback &amp; Complaints</a>
   <a class="nav-link " href="notifications.html"><i class="bi bi-bell"></i> Notifications</a>
   <a class="nav-link " href="profile.html"><i class="bi bi-person-circle"></i> Profile</a>
   <a class="nav-link" href="../login.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
@@ -71,10 +72,10 @@
     </div>
     <div class="dropdown">
       <a href="#" class="d-flex align-items-center gap-2 text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
-        <div class="avatar">DP</div>
+        <div class="avatar">NF</div>
         <div class="d-none d-md-block">
-          <div class="fw-semibold small text-dark">Mr. D. Perera</div>
-          <div class="text-secondary" style="font-size:.72rem;">Teacher</div>
+          <div class="fw-semibold small text-dark">Nadeesha Fernando</div>
+          <div class="text-secondary" style="font-size:.72rem;">Student</div>
         </div>
       </a>
       <ul class="dropdown-menu dropdown-menu-end">
@@ -96,16 +97,55 @@
         
       </div>
 
-      <div class="alert alert-danger d-none" id="assignmentsLoadError"></div>
-
-      <div class="d-flex justify-content-end mb-3">
-        <button class="btn btn-brand btn-sm" data-bs-toggle="modal" data-bs-target="#createAssignModal"><i class="bi bi-file-earmark-plus me-1"></i>Create New Assignment</button>
+      <div class="filter-bar mb-4">
+        <select class="form-select" style="width:200px;" id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="submitted">Submitted / Graded</option>
+        </select>
+        <select class="form-select" style="width:220px;">
+          <option>All courses</option>
+          <option>Combined Mathematics</option>
+          <option>Algorithms &amp; Data Structures</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Database Systems</option>
+        </select>
       </div>
       <div class="table-card">
-        <table class="table mb-0" id="assignmentsTable">
-          <thead><tr><th>Assignment</th><th>Class</th><th>Due Date</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+        <table class="table mb-0">
+          <thead><tr><th>Assignment</th><th>Course</th><th>Due Date</th><th>Status</th><th class="text-end">Action</th></tr></thead>
           <tbody>
-            <tr data-noncount><td colspan="5" class="text-center text-secondary py-4">Loading assignments…</td></tr>
+            <tr class="assign-row" data-status="pending">
+              <td class="fw-semibold">Assignment 3 — Vectors</td><td>Combined Mathematics</td><td>06 Aug 2026</td>
+              <td><span class="badge-status pending">Pending</span></td>
+              <td class="text-end"><a href="assignment-detail.html?title=Assignment%203%20—%20Vectors&course=Combined%20Mathematics&due=06%20Aug%202026" class="btn btn-sm btn-brand">Open &amp; Submit</a></td>
+            </tr>
+            <tr class="assign-row" data-status="pending">
+              <td class="fw-semibold">Assignment 2 — Sorting Visualiser</td><td>Algorithms &amp; Data Structures</td><td>09 Aug 2026</td>
+              <td><span class="badge-status pending">Pending</span></td>
+              <td class="text-end"><a href="assignment-detail.html?title=Assignment%202%20—%20Sorting%20Visualiser&course=Algorithms&due=09%20Aug%202026" class="btn btn-sm btn-brand">Open &amp; Submit</a></td>
+            </tr>
+            <tr class="assign-row" data-status="pending">
+              <td class="fw-semibold">Assignment 4 — Circuits Lab Report</td><td>Physics</td><td>12 Aug 2026</td>
+              <td><span class="badge-status pending">Pending</span></td>
+              <td class="text-end"><a href="assignment-detail.html?title=Assignment%204%20—%20Circuits%20Lab%20Report&course=Physics&due=12%20Aug%202026" class="btn btn-sm btn-brand">Open &amp; Submit</a></td>
+            </tr>
+            <tr class="assign-row" data-status="submitted">
+              <td class="fw-semibold">Assignment 2 — Statistics</td><td>Combined Mathematics</td><td>28 Jul 2026</td>
+              <td><span class="badge-status active">Graded: B+</span></td>
+              <td class="text-end"><a href="assignment-detail.html?title=Assignment%202%20—%20Statistics&course=Combined%20Mathematics&due=28%20Jul%202026&graded=B%2B" class="btn btn-sm btn-outline-brand">View</a></td>
+            </tr>
+            <tr class="assign-row" data-status="submitted">
+              <td class="fw-semibold">Assignment 1 — Big-O Analysis</td><td>Algorithms &amp; Data Structures</td><td>20 Jul 2026</td>
+              <td><span class="badge-status active">Graded: A-</span></td>
+              <td class="text-end"><a href="assignment-detail.html?title=Assignment%201%20—%20Big-O%20Analysis&course=Algorithms&due=20%20Jul%202026&graded=A-" class="btn btn-sm btn-outline-brand">View</a></td>
+            </tr>
+            <tr class="assign-row" data-status="submitted">
+              <td class="fw-semibold">Assignment 1 — Database Systems</td><td>Database Systems</td><td>15 Jul 2026</td>
+              <td><span class="badge-status active">Graded: A</span></td>
+              <td class="text-end"><a href="assignment-detail.html?title=Assignment%201%20—%20Database%20Systems&course=Database%20Systems&due=15%20Jul%202026&graded=A" class="btn btn-sm btn-outline-brand">View</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -152,343 +192,13 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
-  
-  <div class="modal fade" id="createAssignModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header"><h5 class="modal-title font-display">Create Assignment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <div class="alert alert-danger d-none" id="assignFormError"></div>
-          <form id="createAssignForm" novalidate>
-            <label class="form-label small fw-semibold">Class</label>
-            <select class="form-select mb-3" name="class_id" id="assignClassSelect" required>
-              <option value="">Choose a class…</option>
-            </select>
-            <label class="form-label small fw-semibold">Title</label>
-            <input type="text" class="form-control mb-3" name="title" required placeholder="e.g. Assignment 4 — Integration">
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Issue Date</label>
-                <input type="date" class="form-control" name="issue_date" required>
-              </div>
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Due Date</label>
-                <input type="date" class="form-control" name="due_date" required>
-              </div>
-            </div>
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Max Marks</label>
-                <input type="number" class="form-control" name="max_marks" min="1" required placeholder="e.g. 100">
-              </div>
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Status</label>
-                <select class="form-select" name="status">
-                  <option>Draft</option><option>Published</option><option>Closed</option>
-                </select>
-              </div>
-            </div>
-            <label class="form-label small fw-semibold">Instructions</label>
-            <textarea class="form-control mb-3" name="description" rows="3" placeholder="Assignment brief for students…"></textarea>
-
-            <label class="form-label small fw-semibold">Attach Materials <span class="text-secondary fw-normal">(optional — from this class's lessons)</span></label>
-            <div class="border rounded p-2" id="assignMaterialsList" style="max-height:150px;overflow-y:auto;">
-              <p class="text-secondary small mb-0">Choose a class above to see its materials.</p>
-            </div>
-          </form>
-        </div>
-        <div class="modal-footer"><button class="btn btn-outline-brand" data-bs-dismiss="modal">Cancel</button><button class="btn btn-brand" id="assignSubmitBtn" form="createAssignForm" type="submit">Publish Assignment</button></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- View & Grade Submissions modal -->
-  <div class="modal fade" id="gradeModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title font-display" id="gradeModalTitle">Submissions</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <div class="alert alert-danger d-none" id="gradeError"></div>
-          <div id="gradeMaterials" class="small text-secondary mb-3"></div>
-          <div class="table-card">
-            <table class="table mb-0 align-middle">
-              <thead><tr><th>Student</th><th>Submission</th><th>Status</th><th style="width:140px;">Marks</th><th class="text-end">Action</th></tr></thead>
-              <tbody id="gradeBody"><tr><td colspan="5" class="text-center text-secondary py-4">Loading…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="../assets/js/api.js"></script>
   <script>
-  (function () {
-    IgniteApi.requireAuth(['Teacher', 'Administrator']);
-
-    var tbody = document.querySelector('#assignmentsTable tbody');
-    var loadError = document.getElementById('assignmentsLoadError');
-    var classSelect = document.getElementById('assignClassSelect');
-    var classesById = {};
-    var assignmentsById = {};
-    var currentUser = null;
-
-    var gradeModalEl = document.getElementById('gradeModal');
-    var gradeModal = new bootstrap.Modal(gradeModalEl);
-    var gradeBody = document.getElementById('gradeBody');
-    var gradeMaterialsEl = document.getElementById('gradeMaterials');
-    var gradeError = document.getElementById('gradeError');
-
-    function fmtDate(s) {
-      if (!s) return '—';
-      var d = new Date(s);
-      if (isNaN(d.getTime())) return s;
-      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      return String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
-    }
-
-    function loadClasses() {
-      return IgniteApi.teacher.classes().then(function (res) {
-        (res.data || []).forEach(function (c) {
-          classesById[c.class_id] = c;
-          var opt = document.createElement('option');
-          opt.value = c.class_id;
-          opt.textContent = c.class_name + (c.course_name ? ' — ' + c.course_name : '');
-          classSelect.appendChild(opt);
-        });
-      }).catch(function () { /* class list is best-effort for the select */ });
-    }
-
-    function loadAssignments() {
-      loadError.classList.add('d-none');
-      IgniteApi.assignment.list().then(function (res) {
-        var items = res.data || [];
-        tbody.innerHTML = '';
-        if (!items.length) {
-          tbody.innerHTML = '<tr data-noncount><td colspan="5" class="text-center text-secondary py-4">No assignments yet — click "Create New Assignment" to add one.</td></tr>';
-          return;
-        }
-        items.forEach(function (a) {
-          assignmentsById[a.assignment_id] = a;
-          var cls = classesById[a.class_id];
-          var tr = document.createElement('tr');
-          tr.setAttribute('data-id', a.assignment_id);
-          tr.innerHTML =
-            '<td class="fw-semibold">' + a.title + '</td>' +
-            '<td>' + (a.class_name || (cls ? cls.class_name : ('#' + a.class_id))) + '</td>' +
-            '<td>' + fmtDate(a.due_date) + '</td>' +
-            '<td><span class="badge-status ' + (a.status || 'draft').toLowerCase() + '">' + (a.status || 'Draft') + '</span></td>' +
-            '<td class="text-end">' +
-              '<a href="#" class="btn btn-sm btn-outline-brand me-1 js-grade-assign" title="View &amp; grade submissions"><i class="bi bi-check2-square"></i></a>' +
-              '<a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-assign" title="Delete"><i class="bi bi-trash"></i></a>' +
-            '</td>';
-          tbody.appendChild(tr);
-        });
-      }).catch(function (err) {
-        tbody.innerHTML = '<tr data-noncount><td colspan="5" class="text-center text-secondary py-4">Could not load assignments.</td></tr>';
-        loadError.textContent = 'Could not load assignments: ' + err.message;
-        loadError.classList.remove('d-none');
-      });
-    }
-
-    tbody.addEventListener('click', function (e) {
-      var delBtn = e.target.closest('.js-delete-assign');
-      var gradeBtn = e.target.closest('.js-grade-assign');
-      var row = e.target.closest('tr');
-      var id = row ? row.getAttribute('data-id') : null;
-      if (!id) return;
-
-      if (delBtn) {
-        e.preventDefault();
-        if (!window.confirm('Delete this assignment? This action cannot be undone.')) return;
-        IgniteApi.assignment.remove(id).then(function () {
-          loadAssignments();
-        }).catch(function (err) {
-          loadError.textContent = 'Delete failed: ' + err.message;
-          loadError.classList.remove('d-none');
-        });
-        return;
-      }
-
-      if (gradeBtn) {
-        e.preventDefault();
-        openGradeModal(id);
-      }
+  document.getElementById('statusFilter').addEventListener('change', function () {
+    var val = this.value;
+    document.querySelectorAll('.assign-row').forEach(function (row) {
+      row.style.display = (val === 'all' || row.getAttribute('data-status') === val) ? '' : 'none';
     });
-
-    function fmtMaterialChip(m) {
-      var label = m.title + ' (' + m.material_type + ')';
-      return m.file_path
-        ? '<a href="' + m.file_path + '" target="_blank" rel="noopener" class="badge-status pending me-1 text-decoration-none">' + label + '</a>'
-        : '<span class="badge-status pending me-1">' + label + '</span>';
-    }
-
-    function openGradeModal(assignmentId) {
-      var a = assignmentsById[assignmentId];
-      if (!a) return;
-
-      gradeError.classList.add('d-none');
-      document.getElementById('gradeModalTitle').textContent = a.title + ' — Submissions';
-      gradeBody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">Loading…</td></tr>';
-      gradeMaterialsEl.innerHTML = '';
-      gradeModal.show();
-
-      Promise.all([
-        IgniteApi.student.classRoster(a.class_id),
-        IgniteApi.assignment.submissions(assignmentId),
-        IgniteApi.assignment.materials(assignmentId).catch(function () { return { data: [] }; })
-      ]).then(function (results) {
-        var roster = results[0].data || [];
-        var submissions = results[1].data || [];
-        var materials = results[2].data || [];
-
-        gradeMaterialsEl.innerHTML = materials.length
-          ? ('<span class="fw-semibold me-2">Attached materials:</span>' + materials.map(fmtMaterialChip).join(''))
-          : '<span class="text-secondary">No materials attached to this assignment.</span>';
-
-        var byStudent = {};
-        submissions.forEach(function (s) { byStudent[String(s.student_id)] = s; });
-
-        if (!roster.length) {
-          gradeBody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">No students enrolled in this class yet.</td></tr>';
-          return;
-        }
-
-        gradeBody.innerHTML = roster.map(function (st) {
-          var sub = byStudent[String(st.student_id)];
-          var name = st.first_name + ' ' + st.last_name;
-
-          if (!sub) {
-            return '<tr><td>' + name + '</td><td class="text-secondary">Not submitted</td><td><span class="badge-status pending">Pending</span></td><td>—</td><td class="text-end">—</td></tr>';
-          }
-
-          var link = sub.file_path
-            ? '<a href="' + sub.file_path + '" target="_blank" rel="noopener">View file</a>'
-            : '<span class="text-secondary">No file attached</span>';
-
-          var statusClass = sub.status === 'Graded' || sub.status === 'Returned' ? 'active' : 'pending';
-
-          return '<tr data-submission="' + sub.submission_id + '">' +
-            '<td>' + name + '</td>' +
-            '<td>' + link + '</td>' +
-            '<td><span class="badge-status ' + statusClass + '">' + sub.status + '</span></td>' +
-            '<td><input type="number" class="form-control form-control-sm js-marks" min="0" max="' + (a.max_marks || 100) + '" value="' + (sub.marks != null ? sub.marks : '') + '" placeholder="/' + (a.max_marks || '') + '"></td>' +
-            '<td class="text-end"><button class="btn btn-sm btn-brand js-save-grade">Save</button></td>' +
-            '</tr>';
-        }).join('');
-      }).catch(function (err) {
-        IgniteApi.showError(gradeError, err);
-        gradeBody.innerHTML = '';
-      });
-    }
-
-    gradeBody.addEventListener('click', function (e) {
-      var btn = e.target.closest('.js-save-grade');
-      if (!btn) return;
-      var row = btn.closest('tr');
-      var submissionId = row.getAttribute('data-submission');
-      var marksInput = row.querySelector('.js-marks');
-      var marks = marksInput.value;
-
-      if (marks === '') {
-        IgniteApi.showError(gradeError, new Error('Enter a mark before saving.'));
-        return;
-      }
-
-      btn.disabled = true;
-
-      IgniteApi.assignment.grade(submissionId, {
-        marks: marks,
-        status: 'Graded'
-      }).then(function () {
-        var badge = row.querySelector('.badge-status');
-        badge.className = 'badge-status active';
-        badge.textContent = 'Graded';
-      }).catch(function (err) {
-        IgniteApi.showError(gradeError, err);
-      }).finally(function () { btn.disabled = false; });
-    });
-
-    IgniteApi.auth.me().then(function (res) { currentUser = res.user; });
-
-    Promise.all([loadClasses()]).then(loadAssignments);
-
-    var form = document.getElementById('createAssignForm');
-    var formError = document.getElementById('assignFormError');
-    var submitBtn = document.getElementById('assignSubmitBtn');
-    var modalEl = document.getElementById('createAssignModal');
-    var assignMaterialsList = document.getElementById('assignMaterialsList');
-
-    modalEl.addEventListener('show.bs.modal', function () {
-      form.reset();
-      formError.classList.add('d-none');
-      form.classList.remove('was-validated');
-      assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Choose a class above to see its materials.</p>';
-    });
-
-    classSelect.addEventListener('change', function () {
-      var classId = classSelect.value;
-      if (!classId) {
-        assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Choose a class above to see its materials.</p>';
-        return;
-      }
-      assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Loading materials…</p>';
-      IgniteApi.course.allMaterials(classId).then(function (res) {
-        var materials = res.data || [];
-        if (!materials.length) {
-          assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">This class has no materials uploaded yet.</p>';
-          return;
-        }
-        assignMaterialsList.innerHTML = materials.map(function (m) {
-          return '<div class="form-check"><input class="form-check-input js-assign-material" type="checkbox" value="' + m.material_id + '" id="am-' + m.material_id + '"><label class="form-check-label small" for="am-' + m.material_id + '">' + m.title + ' <span class="text-secondary">(' + m.material_type + (m.lesson_title ? ' · ' + m.lesson_title : '') + ')</span></label></div>';
-        }).join('');
-      }).catch(function () {
-        assignMaterialsList.innerHTML = '<p class="text-secondary small mb-0">Could not load this class\'s materials.</p>';
-      });
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      formError.classList.add('d-none');
-      if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
-
-      var classId = form.class_id.value;
-      var cls = classesById[classId];
-      var teacherId = cls ? cls.teacher_id : null;
-
-      if (!teacherId) {
-        IgniteApi.showError(formError, new Error('Could not resolve the teacher for the selected class.'));
-        return;
-      }
-
-      submitBtn.disabled = true;
-
-      var materialIds = Array.prototype.map.call(
-        assignMaterialsList.querySelectorAll('.js-assign-material:checked'),
-        function (cb) { return cb.value; }
-      );
-
-      IgniteApi.assignment.create({
-        class_id: classId,
-        teacher_id: teacherId,
-        title: form.title.value.trim(),
-        description: form.description.value.trim(),
-        issue_date: form.issue_date.value,
-        due_date: form.due_date.value,
-        max_marks: form.max_marks.value,
-        status: form.status.value,
-        material_ids: materialIds
-      }).then(function () {
-        bootstrap.Modal.getOrCreateInstance(modalEl).hide();
-        loadAssignments();
-      }).catch(function (err) {
-        IgniteApi.showError(formError, err);
-      }).finally(function () { submitBtn.disabled = false; });
-    });
-  })();
-  </script>
+  });
+</script>
 </body>
 </html>
