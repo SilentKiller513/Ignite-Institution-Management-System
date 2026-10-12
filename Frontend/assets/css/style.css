@@ -235,6 +235,7 @@ a{ text-decoration:none; }
 .bg-tint-coral{ background:rgba(217,108,95,.14); color:var(--coral); }
 .bg-tint-ink{ background:rgba(22,38,61,.08); color:var(--ink-700); }
 
+
 .panel{
   background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
   padding:1.5rem; box-shadow:var(--shadow-sm);
