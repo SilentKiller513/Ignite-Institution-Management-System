@@ -10,7 +10,7 @@ class Assignment
     }
 
 
-    /* =========================a
+    /* =========================
        ASSIGNMENTS
        ========================= */
 
@@ -148,6 +148,79 @@ class Assignment
         ");
 
         return $stmt->execute([$id]);
+    }
+
+
+    /* =========================
+       ASSIGNMENT MATERIALS
+       (materials a teacher attaches when creating/editing an assignment —
+       reuses the same learning_materials rows used for lessons)
+       ========================= */
+
+    public function getAssignmentMaterials(
+        int $assignmentId
+    ): array {
+
+        $stmt = $this->db->prepare("
+            SELECT
+                lm.*
+            FROM assignment_materials am
+            INNER JOIN learning_materials lm
+                ON am.material_id = lm.material_id
+            WHERE am.assignment_id = ?
+            ORDER BY lm.uploaded_at DESC
+        ");
+
+        $stmt->execute([$assignmentId]);
+
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Replaces the full set of materials attached to an assignment with
+     * the given list of material_ids (an empty array detaches everything).
+     */
+    public function setAssignmentMaterials(
+        int $assignmentId,
+        array $materialIds
+    ): bool {
+
+        $this->db->beginTransaction();
+
+        try {
+
+            $del = $this->db->prepare("
+                DELETE FROM assignment_materials
+                WHERE assignment_id = ?
+            ");
+            $del->execute([$assignmentId]);
+
+            if (!empty($materialIds)) {
+
+                $ins = $this->db->prepare("
+                    INSERT INTO assignment_materials
+                    (assignment_id, material_id)
+                    VALUES (?, ?)
+                ");
+
+                foreach ($materialIds as $materialId) {
+                    $ins->execute([
+                        $assignmentId,
+                        (int) $materialId
+                    ]);
+                }
+            }
+
+            $this->db->commit();
+
+            return true;
+
+        } catch (PDOException $e) {
+
+            $this->db->rollBack();
+
+            throw $e;
+        }
     }
 
 
