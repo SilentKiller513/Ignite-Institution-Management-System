@@ -54,6 +54,10 @@ class AssignmentController
         $id =
             $this->model->create($data);
 
+        if (!empty($data["material_ids"]) && is_array($data["material_ids"])) {
+            $this->model->setAssignmentMaterials($id, $data["material_ids"]);
+        }
+
         echo json_encode([
             "success" => true,
             "message" =>
@@ -73,10 +77,27 @@ class AssignmentController
 
         $this->model->update($id, $data);
 
+        if (isset($data["material_ids"]) && is_array($data["material_ids"])) {
+            $this->model->setAssignmentMaterials($id, $data["material_ids"]);
+        }
+
         echo json_encode([
             "success" => true,
             "message" =>
                 "Assignment updated successfully"
+        ]);
+    }
+
+
+    public function materials(
+        int $assignmentId
+    ): void {
+
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model
+                    ->getAssignmentMaterials($assignmentId)
         ]);
     }
 
