@@ -35,6 +35,7 @@
 
   <div class="nav-section-label">Courses</div>
   <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-classes.html"><i class="bi bi-diagram-3"></i> Classes</a>
   <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
   <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
 
@@ -110,80 +111,25 @@
         <a href="#" id="btnScheduleClass" class="btn btn-brand btn-sm" data-bs-toggle="modal" data-bs-target="#scheduleModal"><i class="bi bi-plus-lg me-1"></i>Schedule Class</a>
       </div>
 
+      <div class="alert alert-danger d-none" id="timetableLoadError"></div>
+
       <div class="panel">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <span class="panel-title mb-0">Weekly Timetable</span>
-          <div class="d-flex gap-2">
-            <button class="btn btn-outline-brand btn-sm"><i class="bi bi-chevron-left"></i></button>
-            <span class="small fw-semibold align-self-center">03 - 08 Aug 2026</span>
-            <button class="btn btn-outline-brand btn-sm"><i class="bi bi-chevron-right"></i></button>
-          </div>
-        </div>
-        <div class="table-card">
+        <span class="panel-title mb-0">Weekly Timetable</span>
+        <div class="table-card mt-3">
           <table class="table mb-0 align-middle" id="timetableTable">
-            <thead><tr><th style="width:90px;">Time</th><th class='text-center'>Mon</th><th class='text-center'>Tue</th><th class='text-center'>Wed</th><th class='text-center'>Thu</th><th class='text-center'>Fri</th><th class='text-center'>Sat</th></tr></thead>
+            <thead>
+              <tr>
+                <th style="width:90px;">Time</th>
+                <th class='text-center'>Mon</th><th class='text-center'>Tue</th><th class='text-center'>Wed</th>
+                <th class='text-center'>Thu</th><th class='text-center'>Fri</th><th class='text-center'>Sat</th><th class='text-center'>Sun</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr>
-                <td class='fw-semibold small text-nowrap'>08:30</td>
-                <td class="tt-cell text-center small py-2" data-day="Mon" data-time="08:30">
-                  <div class="tt-entry"><span>Combined Mathematics<br><small class="text-secondary">Mr. D. Perera &middot; Room 4B</small></span>
-                    <span class="tt-actions"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-entry"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-entry"><i class="bi bi-trash"></i></a></span>
-                  </div>
-                </td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Tue" data-time="08:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Wed" data-time="08:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Thu" data-time="08:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Fri" data-time="08:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Sat" data-time="08:30">&mdash;</td>
-              </tr>
-              <tr>
-                <td class='fw-semibold small text-nowrap'>10:00</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Mon" data-time="10:00">&mdash;</td>
-                <td class="tt-cell text-center small py-2" data-day="Tue" data-time="10:00">
-                  <div class="tt-entry"><span>Mathematics<br><small class="text-secondary">Ms. R. Gunasekara &middot; Room 2A</small></span>
-                    <span class="tt-actions"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-entry"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-entry"><i class="bi bi-trash"></i></a></span>
-                  </div>
-                </td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Wed" data-time="10:00">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Thu" data-time="10:00">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Fri" data-time="10:00">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Sat" data-time="10:00">&mdash;</td>
-              </tr>
-              <tr>
-                <td class='fw-semibold small text-nowrap'>11:30</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Mon" data-time="11:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Tue" data-time="11:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Wed" data-time="11:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Thu" data-time="11:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Fri" data-time="11:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Sat" data-time="11:30">&mdash;</td>
-              </tr>
-              <tr>
-                <td class='fw-semibold small text-nowrap'>13:00</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Mon" data-time="13:00">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Tue" data-time="13:00">&mdash;</td>
-                <td class="tt-cell text-center small py-2" data-day="Wed" data-time="13:00">
-                  <div class="tt-entry"><span>Physics<br><small class="text-secondary">Mr. N. Alwis &middot; Lab 1</small></span>
-                    <span class="tt-actions"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-entry"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-entry"><i class="bi bi-trash"></i></a></span>
-                  </div>
-                </td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Thu" data-time="13:00">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Fri" data-time="13:00">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Sat" data-time="13:00">&mdash;</td>
-              </tr>
-              <tr>
-                <td class='fw-semibold small text-nowrap'>14:30</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Mon" data-time="14:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Tue" data-time="14:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Wed" data-time="14:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Thu" data-time="14:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Fri" data-time="14:30">&mdash;</td>
-                <td class='tt-cell text-center text-secondary small py-3' data-day="Sat" data-time="14:30">&mdash;</td>
-              </tr>
+              <tr><td colspan="8" class="text-secondary text-center py-4">Loading timetable…</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-secondary small mt-3 mb-0">Admin can view and manage the master timetable across all batches here. Use the Edit/Delete icons on a class entry to manage it directly, or "Schedule Class" to add a new one.</p>
+        <p class="text-secondary small mt-3 mb-0">Admin can view and manage the master timetable across all classes here. Use the Edit/Delete icons on a class entry to manage it directly, or "Schedule Class" to add a new one.</p>
       </div>
       <footer class="app-footer">
         <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
@@ -235,24 +181,38 @@
           <div class="alert alert-danger d-none" id="scheduleConflictAlert" role="alert"></div>
           <form id="scheduleForm" class="row g-3" novalidate>
             <div class="col-md-6">
-              <label class="form-label small fw-semibold">Course / Subject</label>
-              <input type="text" class="form-control" name="subject" required placeholder="e.g. Combined Mathematics">
+              <label class="form-label small fw-semibold">Class</label>
+              <select class="form-select" name="class_id" required>
+                <option value="">Select a class…</option>
+              </select>
+              <div class="form-text" id="classTeacherHint"></div>
             </div>
             <div class="col-md-6">
-              <label class="form-label small fw-semibold">Teacher</label>
-              <select class="form-select" name="teacher"><option>Mr. D. Perera</option><option>Ms. R. Gunasekara</option><option>Mr. N. Alwis</option></select>
+              <label class="form-label small fw-semibold">Subject <span class="text-secondary fw-normal">(optional)</span></label>
+              <select class="form-select" name="subject_id">
+                <option value="">None</option>
+              </select>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
               <label class="form-label small fw-semibold">Day</label>
-              <select class="form-select" name="day"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select>
+              <select class="form-select" name="day_of_week" required>
+                <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+              </select>
             </div>
-            <div class="col-md-4">
-              <label class="form-label small fw-semibold">Time Slot</label>
-              <select class="form-select" name="time"><option>08:30</option><option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option></select>
+            <div class="col-md-3">
+              <label class="form-label small fw-semibold">Start Time</label>
+              <input type="time" class="form-control" name="start_time" required>
             </div>
-            <div class="col-md-4">
-              <label class="form-label small fw-semibold">Classroom</label>
-              <input type="text" class="form-control" name="room" placeholder="e.g. Room 4B">
+            <div class="col-md-3">
+              <label class="form-label small fw-semibold">End Time</label>
+              <input type="time" class="form-control" name="end_time" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-semibold">Classroom <span class="text-secondary fw-normal">(optional)</span></label>
+              <select class="form-select" name="classroom_id">
+                <option value="">None</option>
+              </select>
             </div>
             <div class="col-12 d-flex gap-2 justify-content-end mt-2">
               <button type="button" class="btn btn-outline-brand px-4" data-bs-dismiss="modal">Cancel</button>
@@ -268,88 +228,140 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/api.js"></script>
   <script>
   (function () {
-    var modal = new bootstrap.Modal(document.getElementById('scheduleModal'));
+    IgniteApi.requireAuth(['Administrator']);
+
+    var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var DEFAULT_TIMES = ['08:30', '10:00', '11:30', '13:00', '14:30'];
+
+    var tbody = document.querySelector('#timetableTable tbody');
+    var loadError = document.getElementById('timetableLoadError');
+    var modalEl = document.getElementById('scheduleModal');
+    var modal = new bootstrap.Modal(modalEl);
     var form = document.getElementById('scheduleForm');
     var title = document.getElementById('scheduleModalTitle');
     var submitBtn = document.getElementById('scheduleFormSubmit');
-    var editingCell = null;
     var conflictAlert = document.getElementById('scheduleConflictAlert');
+    var classTeacherHint = document.getElementById('classTeacherHint');
 
-    function cellSelector(day, time) {
-      return '.tt-cell[data-day="' + day + '"][data-time="' + time + '"]';
+    var allClasses = [];
+    var allSubjects = [];
+    var allClassrooms = [];
+    var allEntries = [];
+    var editingId = null;
+
+    function hideConflict() { conflictAlert.classList.add('d-none'); conflictAlert.textContent = ''; }
+    function showConflict(msg) { conflictAlert.textContent = msg; conflictAlert.classList.remove('d-none'); }
+
+    function renderGrid() {
+      var times = DEFAULT_TIMES.slice();
+      allEntries.forEach(function (e) {
+        var t = e.start_time.slice(0, 5);
+        if (times.indexOf(t) === -1) times.push(t);
+      });
+      times.sort();
+
+      tbody.innerHTML = times.map(function (time) {
+        var cells = DAYS.map(function (day) {
+          var entry = allEntries.find(function (e) {
+            return e.day_of_week === day && e.start_time.slice(0, 5) === time;
+          });
+          if (!entry) {
+            return '<td class="tt-cell text-center text-secondary small py-3" data-day="' + day + '" data-time="' + time + '">&mdash;</td>';
+          }
+          var meta = (entry.teacher_name || '') + (entry.room_name ? ' &middot; ' + entry.room_name : '');
+          return '<td class="tt-cell text-center small py-2" data-day="' + day + '" data-time="' + time + '" data-id="' + entry.timetable_id + '">' +
+            '<div class="tt-entry"><span>' + (entry.class_name || '') + (entry.subject_name ? ' <small class="text-secondary">(' + entry.subject_name + ')</small>' : '') + '<br><small class="text-secondary">' + meta + '</small></span>' +
+            '<span class="tt-actions"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-entry"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-entry"><i class="bi bi-trash"></i></a></span></div>' +
+            '</td>';
+        }).join('');
+        return '<tr><td class="fw-semibold small text-nowrap">' + time + '</td>' + cells + '</tr>';
+      }).join('');
+
+      if (!allEntries.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-secondary text-center py-4">No classes scheduled yet. Use "Schedule Class" to add one.</td></tr>';
+      }
     }
 
-    function cellIsOccupied(cell) {
-      return !!(cell && cell.querySelector('.tt-entry'));
+    function loadTimetable() {
+      loadError.classList.add('d-none');
+      IgniteApi.teacher.timetable()
+        .then(function (res) {
+          allEntries = res.data || [];
+          renderGrid();
+        })
+        .catch(function (err) {
+          IgniteApi.showError(loadError, err);
+          tbody.innerHTML = '';
+        });
     }
 
-    function cellRoom(cell) {
-      var meta = cell.querySelector('small');
-      if (!meta) return '';
-      var parts = meta.textContent.split('·');
-      return (parts[1] || '').trim().toLowerCase();
+    function populateSelects() {
+      form.class_id.innerHTML = '<option value="">Select a class…</option>' + allClasses.map(function (c) {
+        return '<option value="' + c.class_id + '" data-teacher="' + (c.teacher_name || '') + '">' + c.class_name + ' — ' + c.course_name + '</option>';
+      }).join('');
+      form.subject_id.innerHTML = '<option value="">None</option>' + allSubjects.map(function (s) {
+        return '<option value="' + s.subject_id + '">' + s.subject_name + '</option>';
+      }).join('');
+      form.classroom_id.innerHTML = '<option value="">None</option>' + allClassrooms.map(function (r) {
+        return '<option value="' + r.classroom_id + '">' + r.room_name + '</option>';
+      }).join('');
     }
 
-    function hideConflict() {
-      conflictAlert.classList.add('d-none');
-      conflictAlert.textContent = '';
-    }
-
-    function showConflict(message) {
-      conflictAlert.textContent = message;
-      conflictAlert.classList.remove('d-none');
-    }
-
-    function fillCell(cell, subject, teacher, room) {
-      cell.classList.remove('text-secondary', 'py-3');
-      cell.classList.add('py-2');
-      cell.innerHTML = '<div class="tt-entry"><span>' + subject + '<br><small class="text-secondary">' + teacher + ' &middot; ' + room + '</small></span>' +
-        '<span class="tt-actions"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-entry"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-entry"><i class="bi bi-trash"></i></a></span></div>';
-    }
+    form.class_id.addEventListener('change', function () {
+      var opt = form.class_id.options[form.class_id.selectedIndex];
+      classTeacherHint.textContent = opt && opt.value ? 'Teacher: ' + opt.getAttribute('data-teacher') : '';
+    });
 
     document.getElementById('btnScheduleClass').addEventListener('click', function () {
-      editingCell = null;
+      editingId = null;
       form.reset();
+      classTeacherHint.textContent = '';
       title.textContent = 'Schedule a Class';
       submitBtn.textContent = 'Schedule Class';
       form.classList.remove('was-validated');
       hideConflict();
     });
 
-    ['day', 'time', 'room'].forEach(function (fieldName) {
-      form[fieldName].addEventListener('input', hideConflict);
-      form[fieldName].addEventListener('change', hideConflict);
+    ['class_id', 'day_of_week', 'start_time', 'end_time', 'classroom_id'].forEach(function (name) {
+      form[name].addEventListener('input', hideConflict);
+      form[name].addEventListener('change', hideConflict);
     });
 
-    document.getElementById('timetableTable').addEventListener('click', function (e) {
+    tbody.addEventListener('click', function (e) {
       var editBtn = e.target.closest('.js-edit-entry');
       var delBtn = e.target.closest('.js-delete-entry');
+      var cell = e.target.closest('.tt-cell[data-id]');
+      if (!cell) return;
+      var id = cell.getAttribute('data-id');
+      var entry = allEntries.find(function (en) { return String(en.timetable_id) === String(id); });
+      if (!entry) return;
+
       if (editBtn) {
         e.preventDefault();
-        editingCell = editBtn.closest('.tt-cell');
-        var lines = editingCell.querySelector('.tt-entry > span').innerHTML.split('<br>');
-        form.subject.value = lines[0].replace(/<[^>]*>/g, '').trim();
-        var meta = editingCell.querySelector('small').textContent.split('·');
-        form.teacher.value = (meta[0] || '').trim();
-        form.room.value = (meta[1] || '').trim();
-        form.day.value = editingCell.getAttribute('data-day');
-        form.time.value = editingCell.getAttribute('data-time');
+        editingId = entry.timetable_id;
+        form.class_id.value = entry.class_id;
+        form.class_id.dispatchEvent(new Event('change'));
+        form.subject_id.value = entry.subject_id || '';
+        form.day_of_week.value = entry.day_of_week;
+        form.start_time.value = entry.start_time.slice(0, 5);
+        form.end_time.value = entry.end_time.slice(0, 5);
+        form.classroom_id.value = entry.classroom_id || '';
         title.textContent = 'Edit Class Entry';
         submitBtn.textContent = 'Update Class';
         hideConflict();
         modal.show();
         return;
       }
+
       if (delBtn) {
         e.preventDefault();
-        var cell = delBtn.closest('.tt-cell');
-        if (window.confirm('Remove this class entry from the timetable?')) {
-          cell.classList.add('text-secondary', 'py-3');
-          cell.classList.remove('py-2');
-          cell.innerHTML = '&mdash;';
-        }
+        if (!window.confirm('Remove this class entry from the timetable?')) return;
+        IgniteApi.teacher.removeTimetable(id)
+          .then(loadTimetable)
+          .catch(function (err) { window.alert(err.message || 'Could not remove this entry.'); });
       }
     });
 
@@ -358,24 +370,64 @@
       if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
       hideConflict();
 
-      var target = document.querySelector(cellSelector(form.day.value, form.time.value));
-      var roomVal = (form.room.value || 'TBA').trim();
+      var day = form.day_of_week.value;
+      var start = form.start_time.value;
+      var classroomId = form.classroom_id.value;
 
-      // A class cannot be scheduled into a day/time slot (and its room) that
-      // is already allocated to another class — unless we're editing that
-      // very same slot.
-      if (target && cellIsOccupied(target) && target !== editingCell) {
-        showConflict('This time slot (' + form.day.value + ' ' + form.time.value + ') is already allocated' +
-          (cellRoom(target) ? ' in ' + cellRoom(target).toUpperCase() : '') +
-          '. Please choose a different day, time or room, or edit the existing entry instead.');
+      // Client-side courtesy check: same classroom, same day, same start time
+      // already taken by a different entry (the backend doesn't enforce this).
+      var conflict = allEntries.find(function (en) {
+        return en.timetable_id !== editingId &&
+          en.day_of_week === day &&
+          en.start_time.slice(0, 5) === start &&
+          classroomId && String(en.classroom_id) === String(classroomId);
+      });
+      if (conflict) {
+        showConflict('This classroom is already booked for ' + day + ' at ' + start + ' (' + conflict.class_name + '). Choose a different time or room.');
         return;
       }
 
-      var finalTarget = editingCell || target;
-      if (finalTarget) {
-        fillCell(finalTarget, form.subject.value, form.teacher.value, roomVal);
-      }
-      modal.hide();
+      var payload = {
+        class_id: form.class_id.value,
+        subject_id: form.subject_id.value || null,
+        teacher_id: (allClasses.find(function (c) { return String(c.class_id) === String(form.class_id.value); }) || {}).teacher_id,
+        classroom_id: classroomId || null,
+        day_of_week: day,
+        start_time: start,
+        end_time: form.end_time.value
+      };
+
+      submitBtn.disabled = true;
+
+      var request = editingId
+        ? IgniteApi.teacher.updateTimetable(editingId, payload)
+        : IgniteApi.teacher.createTimetable(payload);
+
+      request
+        .then(function () {
+          modal.hide();
+          loadTimetable();
+        })
+        .catch(function (err) {
+          showConflict(err.message || 'Could not save this timetable entry.');
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+        });
+    });
+
+    Promise.all([
+      IgniteApi.teacher.classes(),
+      IgniteApi.teacher.subjects(),
+      IgniteApi.teacher.classrooms()
+    ]).then(function (results) {
+      allClasses = results[0].data || [];
+      allSubjects = results[1].data || [];
+      allClassrooms = results[2].data || [];
+      populateSelects();
+      loadTimetable();
+    }).catch(function (err) {
+      IgniteApi.showError(loadError, err);
     });
   })();
   </script>
