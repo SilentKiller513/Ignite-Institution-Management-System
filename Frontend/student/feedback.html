@@ -24,7 +24,11 @@
   <span class="role-tag">Student</span>
 
   <a class="nav-link " href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+<<<<<<< Updated upstream
   <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Courses</a>
+=======
+  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Classes</a>
+>>>>>>> Stashed changes
   <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
   <a class="nav-link " href="assignments.html"><i class="bi bi-list-task"></i> Assignments</a>
   <a class="nav-link " href="my-progress.html"><i class="bi bi-graph-up"></i> My Progress</a>
@@ -104,10 +108,15 @@
 
       <div class="tab-content">
         <div class="tab-pane fade show active" id="tab-fb">
+<<<<<<< Updated upstream
+=======
+          <div class="alert alert-danger d-none" id="fbFormError"></div>
+>>>>>>> Stashed changes
           <div class="row g-4">
             <div class="col-lg-6">
               <div class="panel">
                 <span class="panel-title">Share Your Feedback</span>
+<<<<<<< Updated upstream
                 <form onsubmit="event.preventDefault(); document.getElementById('fbSuccess').classList.remove('d-none'); this.reset();">
                   <label class="form-label small fw-semibold">Course / Teacher</label>
                   <select class="form-select mb-3" required>
@@ -118,6 +127,12 @@
                     <option>Chemistry — Mrs. S. Jayasuriya</option>
                     <option>Database Systems — Ms. K. Wickrama</option>
                     <option>General English — Mrs. A. Silva</option>
+=======
+                <form id="feedbackForm">
+                  <label class="form-label small fw-semibold">Course / Class</label>
+                  <select class="form-select mb-3" id="fbClassSelect" required>
+                    <option value="" selected>Loading your classes…</option>
+>>>>>>> Stashed changes
                   </select>
                   <label class="form-label small fw-semibold d-block">Your Rating</label>
                   <div class="star-rating mb-3" data-star-input="fbRatingValue">
@@ -125,8 +140,13 @@
                   </div>
                   <input type="hidden" id="fbRatingValue" value="0">
                   <label class="form-label small fw-semibold">Your Feedback</label>
+<<<<<<< Updated upstream
                   <textarea class="form-control mb-3" rows="4" placeholder="Tell us what's working well and what could be better…" required></textarea>
                   <button type="submit" class="btn btn-brand"><i class="bi bi-send me-1"></i>Submit Feedback</button>
+=======
+                  <textarea class="form-control mb-3" id="fbText" rows="4" placeholder="Tell us what's working well and what could be better…" required></textarea>
+                  <button type="submit" class="btn btn-brand" id="fbSubmitBtn"><i class="bi bi-send me-1"></i>Submit Feedback</button>
+>>>>>>> Stashed changes
                   <div class="alert alert-success mt-3 d-none" id="fbSuccess"><i class="bi bi-check-circle me-1"></i>Thanks — your feedback has been sent.</div>
                 </form>
               </div>
@@ -134,6 +154,7 @@
             <div class="col-lg-6">
               <div class="panel h-100">
                 <span class="panel-title">Your Recent Feedback</span>
+<<<<<<< Updated upstream
                 <div class="d-flex align-items-start gap-3 py-3 border-bottom">
                   <div class="star-rating" style="font-size:.95rem;"><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i><i class="bi bi-star"></i></div>
                   <div class="flex-fill"><div class="fw-semibold small">Physics — Mr. N. Alwis</div><div class="text-secondary small">Really clear explanations during lab sessions.</div></div>
@@ -141,12 +162,22 @@
                 <div class="d-flex align-items-start gap-3 py-3">
                   <div class="star-rating" style="font-size:.95rem;"><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i><i class="bi bi-star-fill filled"></i></div>
                   <div class="flex-fill"><div class="fw-semibold small">Database Systems — Ms. K. Wickrama</div><div class="text-secondary small">Great pacing and very responsive to questions.</div></div>
+=======
+                <div id="fbRecentList">
+                  <p class="text-secondary small mb-0">Loading…</p>
+>>>>>>> Stashed changes
                 </div>
               </div>
             </div>
           </div>
         </div>
 
+<<<<<<< Updated upstream
+=======
+        <!-- Complaints: still static/local-only. Complaints live in the "complaints"
+             table handled by Models/payment.php (Member 5's module), not
+             Models/communication.php — wiring this tab is outside this page's scope. -->
+>>>>>>> Stashed changes
         <div class="tab-pane fade" id="tab-cp">
           <div class="row g-4">
             <div class="col-lg-6">
@@ -230,6 +261,125 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+<<<<<<< Updated upstream
   
+=======
+  <script src="../assets/js/api.js"></script>
+  <script>
+  (function () {
+    var classSelect = document.getElementById('fbClassSelect');
+    var form = document.getElementById('feedbackForm');
+    var ratingInput = document.getElementById('fbRatingValue');
+    var textInput = document.getElementById('fbText');
+    var submitBtn = document.getElementById('fbSubmitBtn');
+    var successBox = document.getElementById('fbSuccess');
+    var formError = document.getElementById('fbFormError');
+    var recentList = document.getElementById('fbRecentList');
+
+    function stars(rating) {
+      rating = parseInt(rating, 10) || 0;
+      var html = '';
+      for (var i = 1; i <= 5; i++) {
+        html += '<i class="bi ' + (i <= rating ? 'bi-star-fill filled' : 'bi-star') + '"></i>';
+      }
+      return html;
+    }
+
+    IgniteApi.requireAuth(['Student']).then(function (user) {
+      var studentId = user.student_id;
+      if (!studentId) {
+        formError.textContent = 'Your account is not linked to a student record, so feedback can\'t be submitted.';
+        formError.classList.remove('d-none');
+        classSelect.innerHTML = '<option value="" selected>Unavailable</option>';
+        recentList.innerHTML = '<p class="text-secondary small mb-0">Unavailable.</p>';
+        return;
+      }
+
+      // Enrollments give us the real class_id options for this student
+      // (feedback.class_id is a required FK — there is no "general" feedback).
+      IgniteApi.student.enrollments(studentId).then(function (res) {
+        var enrollments = res.data || [];
+        classSelect.innerHTML = '';
+        if (!enrollments.length) {
+          classSelect.innerHTML = '<option value="" selected>You are not enrolled in any class yet</option>';
+          return;
+        }
+        classSelect.innerHTML = '<option value="" disabled selected>Select…</option>';
+        enrollments.forEach(function (en) {
+          var opt = document.createElement('option');
+          opt.value = en.class_id;
+          opt.textContent = (en.course_name || 'Course') + ' — ' + (en.class_name || ('Class #' + en.class_id));
+          classSelect.appendChild(opt);
+        });
+      }).catch(function () {
+        classSelect.innerHTML = '<option value="" selected>Could not load your classes</option>';
+      });
+
+      function loadRecentFeedback() {
+        IgniteApi.communication.studentFeedback(studentId).then(function (res) {
+          var items = res.data || [];
+          if (!items.length) {
+            recentList.innerHTML = '<p class="text-secondary small mb-0">You haven\'t submitted any feedback yet.</p>';
+            return;
+          }
+          recentList.innerHTML = '';
+          items.forEach(function (f, idx) {
+            var row = document.createElement('div');
+            row.className = 'd-flex align-items-start gap-3 py-3' + (idx < items.length - 1 ? ' border-bottom' : '');
+            row.innerHTML =
+              '<div class="star-rating" style="font-size:.95rem;">' + stars(f.rating) + '</div>' +
+              '<div class="flex-fill"><div class="fw-semibold small">' + (f.class_name || 'Class #' + f.class_id) + '</div>' +
+              '<div class="text-secondary small">' + (f.feedback_text || '(no comment left)') + '</div></div>';
+            recentList.appendChild(row);
+          });
+        }).catch(function () {
+          recentList.innerHTML = '<p class="text-secondary small mb-0">Could not load your feedback history.</p>';
+        });
+      }
+      loadRecentFeedback();
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formError.classList.add('d-none');
+        successBox.classList.add('d-none');
+
+        var classId = classSelect.value;
+        var rating = parseInt(ratingInput.value, 10) || 0;
+        var text = textInput.value.trim();
+
+        if (!classId) {
+          IgniteApi.showError(formError, new Error('Please choose a course/class.'));
+          return;
+        }
+        if (rating < 1 || rating > 5) {
+          IgniteApi.showError(formError, new Error('Please select a star rating.'));
+          return;
+        }
+
+        submitBtn.disabled = true;
+        IgniteApi.communication.createFeedback({
+          student_id: studentId,
+          class_id: classId,
+          rating: rating,
+          feedback_text: text
+        }).then(function () {
+          successBox.classList.remove('d-none');
+          form.reset();
+          ratingInput.value = '0';
+          document.querySelectorAll('.star-rating[data-star-input] i').forEach(function (icon) {
+            icon.classList.remove('bi-star-fill', 'filled');
+            icon.classList.add('bi-star');
+          });
+          loadRecentFeedback();
+        }).catch(function (err) {
+          IgniteApi.showError(formError, err);
+        }).finally(function () {
+          submitBtn.disabled = false;
+        });
+      });
+    });
+  })();
+  </script>
+>>>>>>> Stashed changes
 </body>
 </html>

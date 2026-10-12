@@ -37,6 +37,7 @@
 
   <div class="nav-section-label">Courses</div>
   <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-classes.html"><i class="bi bi-diagram-3"></i> Classes</a>
   <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
   <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
 
@@ -109,7 +110,14 @@
           <h1>Reports</h1>
           <div class="crumbs"><a href="dashboard.html">Dashboard</a> / Reports</div>
         </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-brand btn-sm" id="exportReportBtn" disabled>
+            <i class="bi bi-download me-1"></i>Export PDF
+          </button>
+        </div>
       </div>
+
+      <div class="alert alert-danger d-none" id="loadError"></div>
 
       <ul class="nav nav-pills report-tabs mb-4" id="reportTabs" role="tablist">
         <li class="nav-item" role="presentation">
@@ -141,16 +149,16 @@
         <div class="tab-pane fade show active" id="tab-students" role="tabpanel" aria-labelledby="tab-btn-students">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-people"></i></div></div><div class="stat-value">1,248</div><div class="stat-label">Total Students</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-people"></i></div></div><div class="stat-value" id="statStudentsTotal">—</div><div class="stat-label">Total Students</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-person-plus"></i></div></div><div class="stat-value">42</div><div class="stat-label">New This Month</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-person-plus"></i></div></div><div class="stat-value" id="statStudentsNew">—</div><div class="stat-label">New This Month</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-graph-up"></i></div></div><div class="stat-value">94%</div><div class="stat-label">Active Rate</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-graph-up"></i></div></div><div class="stat-value" id="statStudentsActiveRate">—</div><div class="stat-label">Active Rate</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-graph-down"></i></div></div><div class="stat-value">2.1%</div><div class="stat-label">Dropout Rate</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-graph-down"></i></div></div><div class="stat-value" id="statStudentsDropout">—</div><div class="stat-label">Dropout Rate</div></div>
             </div>
           </div>
           <div class="panel">
@@ -163,16 +171,16 @@
         <div class="tab-pane fade" id="tab-attendance" role="tabpanel" aria-labelledby="tab-btn-attendance">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-calendar-check"></i></div></div><div class="stat-value">91%</div><div class="stat-label">Avg Attendance</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-calendar-check"></i></div></div><div class="stat-value" id="statAttendanceAvg">—</div><div class="stat-label">Avg Attendance</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-star"></i></div></div><div class="stat-value">214</div><div class="stat-label">Perfect Attendance</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-star"></i></div></div><div class="stat-value" id="statAttendancePerfect">—</div><div class="stat-label">Perfect Attendance</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-exclamation-triangle"></i></div></div><div class="stat-value">18</div><div class="stat-label">Chronic Absentees</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-exclamation-triangle"></i></div></div><div class="stat-value" id="statAttendanceChronic">—</div><div class="stat-label">Chronic Absentees</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-clipboard-data"></i></div></div><div class="stat-value">312</div><div class="stat-label">Classes Tracked</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-clipboard-data"></i></div></div><div class="stat-value" id="statAttendanceClasses">—</div><div class="stat-label">Classes Tracked</div></div>
             </div>
           </div>
           <div class="panel">
@@ -185,20 +193,20 @@
         <div class="tab-pane fade" id="tab-teachers" role="tabpanel" aria-labelledby="tab-btn-teachers">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-person-badge"></i></div></div><div class="stat-value">86</div><div class="stat-label">Total Teachers</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-person-badge"></i></div></div><div class="stat-value" id="statTeachersTotal">—</div><div class="stat-label">Total Teachers</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-calendar-week"></i></div></div><div class="stat-value">14</div><div class="stat-label">Avg Classes / Week</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-calendar-week"></i></div></div><div class="stat-value" id="statTeachersAvgClasses">—</div><div class="stat-label">Avg Classes / Week</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-door-open"></i></div></div><div class="stat-value">3</div><div class="stat-label">On Leave</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-door-open"></i></div></div><div class="stat-value" id="statTeachersSuspended">—</div><div class="stat-label">Suspended</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-person-plus"></i></div></div><div class="stat-value">2</div><div class="stat-label">New Hires</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-people"></i></div></div><div class="stat-value" id="statTeachersAvgStudents">—</div><div class="stat-label">Avg Students / Class</div></div>
             </div>
           </div>
           <div class="panel">
-            <span class="panel-title">Teacher Workload by Department</span>
+            <span class="panel-title">Classes per Teacher</span>
             <div class="chart-box"><canvas id="chartTeachers"></canvas></div>
           </div>
         </div>
@@ -207,16 +215,16 @@
         <div class="tab-pane fade" id="tab-courses" role="tabpanel" aria-labelledby="tab-btn-courses">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-journal-bookmark"></i></div></div><div class="stat-value">42</div><div class="stat-label">Active Courses</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-journal-bookmark"></i></div></div><div class="stat-value" id="statCoursesActive">—</div><div class="stat-label">Active Courses</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-people"></i></div></div><div class="stat-value">58</div><div class="stat-label">Avg Enrolment</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-people"></i></div></div><div class="stat-value" id="statCoursesAvgEnrolment">—</div><div class="stat-label">Avg Enrolment</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-check-circle"></i></div></div><div class="stat-value">88%</div><div class="stat-label">Completion Rate</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-check-circle"></i></div></div><div class="stat-value" id="statCoursesCompletion">—</div><div class="stat-label">Completion Rate</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-plus-circle"></i></div></div><div class="stat-value">3</div><div class="stat-label">New Courses</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-diagram-3"></i></div></div><div class="stat-value" id="statCoursesTotalClasses">—</div><div class="stat-label">Total Classes</div></div>
             </div>
           </div>
           <div class="panel">
@@ -229,16 +237,16 @@
         <div class="tab-pane fade" id="tab-assignments" role="tabpanel" aria-labelledby="tab-btn-assignments">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-file-earmark-text"></i></div></div><div class="stat-value">156</div><div class="stat-label">Assignments Created</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-file-earmark-text"></i></div></div><div class="stat-value" id="statAssignCreated">—</div><div class="stat-label">Assignments Created</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-check2-square"></i></div></div><div class="stat-value">76%</div><div class="stat-label">Avg Completion</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-check2-square"></i></div></div><div class="stat-value" id="statAssignAvgCompletion">—</div><div class="stat-label">Avg Completion</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-clock-history"></i></div></div><div class="stat-value">89%</div><div class="stat-label">On-time Rate</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-clock-history"></i></div></div><div class="stat-value" id="statAssignOnTime">—</div><div class="stat-label">On-time Rate</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-award"></i></div></div><div class="stat-value">B+</div><div class="stat-label">Avg Score</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-award"></i></div></div><div class="stat-value" id="statAssignAvgScore">—</div><div class="stat-label">Avg Score</div></div>
             </div>
           </div>
           <div class="panel">
@@ -251,16 +259,16 @@
         <div class="tab-pane fade" id="tab-payments" role="tabpanel" aria-labelledby="tab-btn-payments">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-cash-stack"></i></div></div><div class="stat-value">Rs. 6.1M</div><div class="stat-label">Collected</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-cash-stack"></i></div></div><div class="stat-value" id="statPaymentsCollected">—</div><div class="stat-label">Collected</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-exclamation-circle"></i></div></div><div class="stat-value">Rs. 845K</div><div class="stat-label">Outstanding</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-exclamation-circle"></i></div></div><div class="stat-value" id="statPaymentsOutstanding">—</div><div class="stat-label">Outstanding</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-hourglass-split"></i></div></div><div class="stat-value">24</div><div class="stat-label">Overdue Invoices</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-hourglass-split"></i></div></div><div class="stat-value" id="statPaymentsPendingCount">—</div><div class="stat-label">Pending Payments</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-graph-up"></i></div></div><div class="stat-value">88%</div><div class="stat-label">Collection Rate</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-graph-up"></i></div></div><div class="stat-value" id="statPaymentsCollectionRate">—</div><div class="stat-label">Collection Rate</div></div>
             </div>
           </div>
           <div class="panel">
@@ -273,16 +281,16 @@
         <div class="tab-pane fade" id="tab-feedback" role="tabpanel" aria-labelledby="tab-btn-feedback">
           <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-star-fill"></i></div></div><div class="stat-value">4.4/5</div><div class="stat-label">Avg Rating</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-ink"><i class="bi bi-star-fill"></i></div></div><div class="stat-value" id="statFeedbackAvgRating">—</div><div class="stat-label">Avg Rating</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-chat-square-text"></i></div></div><div class="stat-value">632</div><div class="stat-label">Responses</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-teal"><i class="bi bi-chat-square-text"></i></div></div><div class="stat-value" id="statFeedbackResponses">—</div><div class="stat-label">Responses</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-flag"></i></div></div><div class="stat-value">18</div><div class="stat-label">Complaints Filed</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-coral"><i class="bi bi-flag"></i></div></div><div class="stat-value" id="statFeedbackComplaints">—</div><div class="stat-label">Complaints Filed</div></div>
             </div>
             <div class="col-sm-6 col-xl-3">
-              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-check-circle"></i></div></div><div class="stat-value">92%</div><div class="stat-label">Resolved Rate</div></div>
+              <div class="stat-card"><div class="d-flex justify-content-between align-items-start mb-3"><div class="stat-icon bg-tint-amber"><i class="bi bi-check-circle"></i></div></div><div class="stat-value" id="statFeedbackResolved">—</div><div class="stat-label">Resolved Rate</div></div>
             </div>
           </div>
           <div class="panel">
@@ -334,99 +342,234 @@
 </div>
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- html2pdf (PDF export) — report-export.js falls back to the browser's
+       print dialog if this doesn't load, so it's safe to load non-critically. -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/report-export.js"></script>
   <script>
   (function () {
     var inkColor = '#1F2A37', amber = '#E8A33D', teal = '#2E8B82', coral = '#C25142';
     var rendered = {};
+    var loadError = document.getElementById('loadError');
+    var exportBtn = document.getElementById('exportReportBtn');
+    var report = null; // the full { students, attendance, ... } payload once loaded
+
+    function fmtMoney(n) { return 'Rs. ' + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function setText(id, text) { var el = document.getElementById(id); if (el) { el.textContent = text; } }
 
     var builders = {
       'tab-students': function () {
+        var s = report.students;
         new Chart(document.getElementById('chartStudents'), {
           type: 'line',
           data: {
-            labels: ['Mar','Apr','May','Jun','Jul','Aug'],
-            datasets: [{ label: 'New Enrollments', data: [62, 78, 71, 95, 108, 124], borderColor: inkColor, backgroundColor: 'rgba(31,42,55,0.08)', fill: true, tension: 0.35, pointRadius: 3 }]
+            labels: s.chart.labels,
+            datasets: [{ label: 'New Enrollments', data: s.chart.data, borderColor: inkColor, backgroundColor: 'rgba(31,42,55,0.08)', fill: true, tension: 0.35, pointRadius: 3 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
         });
       },
       'tab-attendance': function () {
+        var a = report.attendance;
         new Chart(document.getElementById('chartAttendance'), {
           type: 'bar',
           data: {
-            labels: ['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],
-            datasets: [{ label: 'Attendance %', data: [88, 90, 87, 93, 91, 94], backgroundColor: teal, borderRadius: 6 }]
+            labels: a.chart.labels,
+            datasets: [{ label: 'Attendance %', data: a.chart.data, backgroundColor: teal, borderRadius: 6 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
         });
       },
       'tab-teachers': function () {
+        var t = report.teachers;
         new Chart(document.getElementById('chartTeachers'), {
           type: 'bar',
           data: {
-            labels: ['Maths','Science','English','Commerce','ICT'],
-            datasets: [{ label: 'Classes / Week', data: [22, 26, 18, 14, 12], backgroundColor: amber, borderRadius: 6 }]
+            labels: t.chart.labels.length ? t.chart.labels : ['No classes yet'],
+            datasets: [{ label: 'Classes', data: t.chart.data.length ? t.chart.data : [0], backgroundColor: amber, borderRadius: 6 }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
         });
       },
       'tab-courses': function () {
+        var c = report.courses;
         new Chart(document.getElementById('chartCourses'), {
           type: 'bar',
           data: {
-            labels: ['Comb. Maths','Physics','Chemistry','Gen. English','ICT'],
-            datasets: [{ label: 'Enrolled Students', data: [64, 58, 52, 47, 39], backgroundColor: inkColor, borderRadius: 6 }]
+            labels: c.chart.labels.length ? c.chart.labels : ['No enrollments yet'],
+            datasets: [{ label: 'Enrolled Students', data: c.chart.data.length ? c.chart.data : [0], backgroundColor: inkColor, borderRadius: 6 }]
           },
-          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#EDE7DA' } }, y: { grid: { display: false } } } }
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE7DA' } }, y: { grid: { display: false } } } }
         });
       },
       'tab-assignments': function () {
+        var ag = report.assignments;
         new Chart(document.getElementById('chartAssignments'), {
           type: 'line',
           data: {
-            labels: ['Mar','Apr','May','Jun','Jul','Aug'],
-            datasets: [{ label: 'Completion %', data: [68, 71, 74, 73, 78, 76], borderColor: coral, backgroundColor: 'rgba(194,81,66,0.1)', fill: true, tension: 0.35, pointRadius: 3 }]
+            labels: ag.chart.labels,
+            datasets: [{ label: 'Completion %', data: ag.chart.data, borderColor: coral, backgroundColor: 'rgba(194,81,66,0.1)', fill: true, tension: 0.35, pointRadius: 3 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
         });
       },
       'tab-payments': function () {
+        var p = report.payments;
         new Chart(document.getElementById('chartPayments'), {
           type: 'doughnut',
           data: {
-            labels: ['Collected', 'Outstanding'],
-            datasets: [{ data: [6100000, 845000], backgroundColor: [teal, coral], borderWidth: 0 }]
+            labels: p.chart.labels,
+            datasets: [{ data: p.chart.data, backgroundColor: [teal, coral], borderWidth: 0 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
         });
       },
       'tab-feedback': function () {
+        var f = report.feedback;
         new Chart(document.getElementById('chartFeedback'), {
           type: 'bar',
           data: {
-            labels: ['1★','2★','3★','4★','5★'],
-            datasets: [{ label: 'Responses', data: [8, 14, 62, 210, 338], backgroundColor: amber, borderRadius: 6 }]
+            labels: f.chart.labels,
+            datasets: [{ label: 'Responses', data: f.chart.data, backgroundColor: amber, borderRadius: 6 }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE7DA' } }, x: { grid: { display: false } } } }
         });
       }
     };
 
     function renderTab(paneId) {
-      if (rendered[paneId]) return;
+      if (rendered[paneId] || !report) { return; }
       rendered[paneId] = true;
       var build = builders[paneId];
-      if (build) build();
+      if (build) { build(); }
     }
 
-    // Render the initially-active tab immediately, and each other tab the
-    // first time it is shown (Chart.js needs a visible canvas to size against).
-    renderTab('tab-students');
+    function populateStats() {
+      var s = report.students;
+      setText('statStudentsTotal', s.total_students.toLocaleString());
+      setText('statStudentsNew', s.new_this_month.toLocaleString());
+      setText('statStudentsActiveRate', s.active_rate + '%');
+      setText('statStudentsDropout', s.dropout_rate + '%');
+
+      var a = report.attendance;
+      setText('statAttendanceAvg', a.avg_attendance + '%');
+      setText('statAttendancePerfect', a.perfect_attendance.toLocaleString());
+      setText('statAttendanceChronic', a.chronic_absentees.toLocaleString());
+      setText('statAttendanceClasses', a.classes_tracked.toLocaleString());
+
+      var t = report.teachers;
+      setText('statTeachersTotal', t.total_teachers.toLocaleString());
+      setText('statTeachersAvgClasses', String(t.avg_classes_per_week));
+      setText('statTeachersSuspended', t.suspended.toLocaleString());
+      setText('statTeachersAvgStudents', String(t.avg_students_per_class));
+
+      var c = report.courses;
+      setText('statCoursesActive', c.active_courses.toLocaleString());
+      setText('statCoursesAvgEnrolment', String(c.avg_enrolment));
+      setText('statCoursesCompletion', c.completion_rate + '%');
+      setText('statCoursesTotalClasses', c.total_classes.toLocaleString());
+
+      var ag = report.assignments;
+      setText('statAssignCreated', ag.assignments_created.toLocaleString());
+      setText('statAssignAvgCompletion', ag.avg_completion + '%');
+      setText('statAssignOnTime', ag.on_time_rate + '%');
+      setText('statAssignAvgScore', ag.avg_score + '%');
+
+      var p = report.payments;
+      setText('statPaymentsCollected', fmtMoney(p.collected));
+      setText('statPaymentsOutstanding', fmtMoney(p.outstanding));
+      setText('statPaymentsPendingCount', p.pending_count.toLocaleString());
+      setText('statPaymentsCollectionRate', p.collection_rate + '%');
+
+      var f = report.feedback;
+      setText('statFeedbackAvgRating', f.avg_rating + '/5');
+      setText('statFeedbackResponses', f.responses.toLocaleString());
+      setText('statFeedbackComplaints', f.complaints_filed.toLocaleString());
+      setText('statFeedbackResolved', f.resolved_rate + '%');
+    }
+
+    IgniteApi.requireAuth(['Administrator']).then(function () {
+      return IgniteApi.reports.dashboard();
+    }).then(function (res) {
+      report = res.data;
+      populateStats();
+      exportBtn.disabled = false;
+      // Render the initially-active tab now that data is in, and each
+      // other tab the first time it's shown (Chart.js needs a visible
+      // canvas to size against).
+      renderTab('tab-students');
+    }).catch(function (err) {
+      IgniteApi.showError(loadError, err);
+    });
+
     document.querySelectorAll('#reportTabs button[data-bs-toggle="pill"]').forEach(function (btn) {
       btn.addEventListener('shown.bs.tab', function (e) {
         var paneId = e.target.getAttribute('data-bs-target').replace('#', '');
         renderTab(paneId);
+      });
+    });
+
+    exportBtn.addEventListener('click', function () {
+      if (!report) { return; }
+
+      var s = report.students, a = report.attendance, t = report.teachers,
+        c = report.courses, ag = report.assignments, p = report.payments, f = report.feedback;
+
+      function chartRows(chart) {
+        return chart.labels.map(function (label, i) { return [label, String(chart.data[i])]; });
+      }
+
+      IgniteReportExport.exportToPdf({
+        title: 'Institution Report',
+        subtitle: 'Students, Attendance, Teachers, Courses, Assignments, Payments & Feedback',
+        meta: [['Generated', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })]],
+        sections: [
+          {
+            heading: 'Students',
+            note: 'Total ' + s.total_students + ' · New this month ' + s.new_this_month + ' · Active rate ' + s.active_rate + '% · Dropout rate ' + s.dropout_rate + '%',
+            columns: ['Month', 'New Enrollments'],
+            rows: chartRows(s.chart)
+          },
+          {
+            heading: 'Attendance',
+            note: 'Avg attendance ' + a.avg_attendance + '% · Perfect attendance ' + a.perfect_attendance + ' · Chronic absentees ' + a.chronic_absentees + ' · Classes tracked ' + a.classes_tracked,
+            columns: ['Week', 'Attendance %'],
+            rows: chartRows(a.chart)
+          },
+          {
+            heading: 'Teachers',
+            note: 'Total ' + t.total_teachers + ' · Avg classes/week ' + t.avg_classes_per_week + ' · Suspended ' + t.suspended + ' · Avg students/class ' + t.avg_students_per_class,
+            columns: ['Teacher', 'Active Classes'],
+            rows: chartRows(t.chart)
+          },
+          {
+            heading: 'Courses',
+            note: 'Active courses ' + c.active_courses + ' · Avg enrolment ' + c.avg_enrolment + ' · Completion rate ' + c.completion_rate + '% · Total classes ' + c.total_classes,
+            columns: ['Course', 'Enrolled Students'],
+            rows: chartRows(c.chart)
+          },
+          {
+            heading: 'Assignments',
+            note: 'Created ' + ag.assignments_created + ' · Avg completion ' + ag.avg_completion + '% · On-time rate ' + ag.on_time_rate + '% · Avg score ' + ag.avg_score + '%',
+            columns: ['Month', 'Avg Completion %'],
+            rows: chartRows(ag.chart)
+          },
+          {
+            heading: 'Payments',
+            note: 'Collected ' + fmtMoney(p.collected) + ' · Outstanding ' + fmtMoney(p.outstanding) + ' · Pending payments ' + p.pending_count + ' · Collection rate ' + p.collection_rate + '%',
+            columns: ['Status', 'Amount'],
+            rows: chartRows(p.chart)
+          },
+          {
+            heading: 'Feedback',
+            note: 'Avg rating ' + f.avg_rating + '/5 · Responses ' + f.responses + ' · Complaints filed ' + f.complaints_filed + ' · Resolved rate ' + f.resolved_rate + '%',
+            columns: ['Rating', 'Responses'],
+            rows: chartRows(f.chart)
+          }
+        ],
+        filename: 'institution-report'
       });
     });
   })();

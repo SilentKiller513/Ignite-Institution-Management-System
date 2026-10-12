@@ -35,6 +35,7 @@
 
   <div class="nav-section-label">Courses</div>
   <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-classes.html"><i class="bi bi-diagram-3"></i> Classes</a>
   <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
   <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
 
@@ -110,53 +111,39 @@
         <a href="notifications-send.html" id="btnNewNotification" class="btn btn-brand btn-sm"><i class="bi bi-plus-lg me-1"></i>New Notification</a>
       </div>
 
+      <p class="text-secondary small">
+        This is <strong>your own</strong> notification inbox — the <code>notifications</code> table stores one
+        row per recipient, so there is no single "everyone we ever sent to" list; each user (including you) only
+        sees notifications addressed to their own account.
+      </p>
+
       <div class="panel mb-3">
         <div class="row g-2 align-items-center">
-          <div class="col-md-4">
-            <input type="text" class="form-control form-control-sm" id="notifSearch" placeholder="Search by title...">
+          <div class="col-md-8">
+            <input type="text" class="form-control form-control-sm" id="notifSearch" placeholder="Search by title or message...">
           </div>
-          <div class="col-md-3">
-            <select class="form-select form-select-sm" id="notifCourseFilter">
-              <option value="">All Courses</option>
-              <option value="Combined Mathematics">Combined Mathematics</option>
-              <option value="Physics">Physics</option>
-              <option value="Chemistry">Chemistry</option>
-              <option value="General English">General English</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <select class="form-select form-select-sm" id="notifBatchFilter">
-              <option value="">All Batches</option>
-              <option value="Batch 10">Batch 10</option>
-              <option value="Batch 11">Batch 11</option>
-              <option value="Batch 12">Batch 12</option>
-            </select>
-          </div>
-          <div class="col-md-2 d-flex align-items-center">
+          <div class="col-md-4 d-flex align-items-center justify-content-md-end">
             <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="notifStudentOnly">
-              <label class="form-check-label small" for="notifStudentOnly">Student-only</label>
+              <input class="form-check-input" type="checkbox" id="notifUnreadOnly">
+              <label class="form-check-label small" for="notifUnreadOnly">Unread only</label>
             </div>
           </div>
         </div>
       </div>
 
-      <p class="text-secondary small mb-2">Notification History</p>
+      <div class="alert alert-danger d-none" id="notifLoadError"></div>
+
+      <p class="text-secondary small mb-2">Your Notifications</p>
       <div class="table-card">
         <table class="table mb-0" id="notificationsTable">
-          <thead><tr><th>Title</th><th>Audience</th><th>Sent On</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+          <thead><tr><th>Title</th><th>Message</th><th>Received</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
           <tbody>
-            <tr data-row-label="Semester Break Notice" data-audience="All Students"><td>Semester Break Notice</td><td>All Students</td><td>01 Aug 2026</td><td><span class="badge-status active">Delivered</span></td><td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td></tr>
-<tr data-row-label="New Library Hours" data-audience="All Teachers"><td>New Library Hours</td><td>All Teachers</td><td>29 Jul 2026</td><td><span class="badge-status active">Delivered</span></td><td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td></tr>
-<tr data-row-label="Physics Test Reminder" data-audience="Course: Physics" data-course="Physics"><td>Physics Test Reminder</td><td>Course: Physics</td><td>25 Jul 2026</td><td><span class="badge-status active">Delivered</span></td><td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td></tr>
-<tr data-row-label="Batch 12 Timetable Change" data-audience="Batch: Batch 12" data-batch="Batch 12"><td>Batch 12 Timetable Change</td><td>Batch: Batch 12</td><td>20 Jul 2026</td><td><span class="badge-status active">Delivered</span></td><td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td></tr>
-<tr data-row-label="Fee Reminder — Ishara Wickrama" data-audience="Student: Ishara Wickrama" data-student="1"><td>Fee Reminder — Ishara Wickrama</td><td>Student: Ishara Wickrama</td><td>18 Jul 2026</td><td><span class="badge-status active">Delivered</span></td><td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td></tr>
-
+            <tr data-noncount><td colspan="5" class="text-center text-secondary py-4">Loading notifications…</td></tr>
           </tbody>
         </table>
       </div>
       <div class="d-flex justify-content-between align-items-center mt-3">
-        <span class="text-secondary small" id="notificationsCount">Showing 5 of 5 records</span>
+        <span class="text-secondary small" id="notificationsCount">Showing 0 of 0 records</span>
         <nav><ul class="pagination pagination-sm mb-0">
           <li class="page-item disabled"><a class="page-link" href="#">Prev</a></li>
           <li class="page-item active"><a class="page-link" href="#">1</a></li>
@@ -205,70 +192,98 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/api.js"></script>
   <script>
   (function () {
+    IgniteApi.requireAuth(['Administrator']);
+
     var tbody = document.querySelector('#notificationsTable tbody');
     var countEl = document.getElementById('notificationsCount');
-
-    // Pick up a notification just created on the "New Notification" page, if any.
-    try {
-      var pending = sessionStorage.getItem('igniteNewNotification');
-      if (pending) {
-        var data = JSON.parse(pending);
-        var tr = document.createElement('tr');
-        tr.setAttribute('data-row-label', data.title);
-        tr.setAttribute('data-audience', data.audience);
-        if (/^Course:/.test(data.audience)) tr.setAttribute('data-course', data.audience.replace(/^Course:\s*/, ''));
-        if (/^Batch:/.test(data.audience)) tr.setAttribute('data-batch', data.audience.replace(/^Batch:\s*/, ''));
-        if (/^Student:/.test(data.audience)) tr.setAttribute('data-student', '1');
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        var now = new Date();
-        var posted = String(now.getDate()).padStart(2, '0') + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
-        tr.innerHTML =
-          '<td>' + data.title + '</td>' +
-          '<td>' + data.audience + '</td>' +
-          '<td>' + posted + '</td>' +
-          '<td><span class="badge-status active">Delivered</span></td>' +
-          '<td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td>';
-        tbody.insertBefore(tr, tbody.firstChild);
-        sessionStorage.removeItem('igniteNewNotification');
-      }
-    } catch (err) { /* sessionStorage unavailable — skip */ }
-
-    Ignite.bindDelete(tbody, countEl);
-
+    var loadError = document.getElementById('notifLoadError');
     var searchInput = document.getElementById('notifSearch');
-    var courseFilter = document.getElementById('notifCourseFilter');
-    var batchFilter = document.getElementById('notifBatchFilter');
-    var studentOnly = document.getElementById('notifStudentOnly');
+    var unreadOnly = document.getElementById('notifUnreadOnly');
+
+    function fmtWhen(s) {
+      if (!s) return '—';
+      var d = new Date(s.replace(' ', 'T'));
+      if (isNaN(d.getTime())) return s;
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    }
 
     function applyFilter() {
       var q = (searchInput.value || '').trim().toLowerCase();
-      var course = courseFilter.value;
-      var batch = batchFilter.value;
-      var onlyStudents = studentOnly.checked;
-      var rows = tbody.querySelectorAll('tr');
+      var onlyUnread = unreadOnly.checked;
+      var rows = tbody.querySelectorAll('tr[data-id]');
       var visible = 0, total = 0;
       rows.forEach(function (row) {
         total++;
         var text = row.textContent.toLowerCase();
         var textMatch = !q || text.indexOf(q) !== -1;
-        var courseMatch = !course || row.getAttribute('data-course') === course;
-        var batchMatch = !batch || row.getAttribute('data-batch') === batch;
-        var studentMatch = !onlyStudents || row.hasAttribute('data-student');
-        var show = textMatch && courseMatch && batchMatch && studentMatch;
+        var unreadMatch = !onlyUnread || row.getAttribute('data-read') === '0';
+        var show = textMatch && unreadMatch;
         row.style.display = show ? '' : 'none';
         if (show) visible++;
       });
       countEl.textContent = 'Showing ' + visible + ' of ' + total + ' records';
     }
 
-    searchInput.addEventListener('input', applyFilter);
-    courseFilter.addEventListener('change', applyFilter);
-    batchFilter.addEventListener('change', applyFilter);
-    studentOnly.addEventListener('change', applyFilter);
+    function markRead(id, row) {
+      IgniteApi.communication.markNotificationRead(id).then(function () {
+        row.setAttribute('data-read', '1');
+        row.querySelector('.js-status-cell').innerHTML = '<span class="badge-status active">Read</span>';
+        row.querySelector('.js-mark-read').remove();
+      }).catch(function (err) {
+        loadError.textContent = 'Could not mark as read: ' + err.message;
+        loadError.classList.remove('d-none');
+      });
+    }
 
-    Ignite.updateCount(tbody, countEl);
+    function loadNotifications() {
+      loadError.classList.add('d-none');
+      IgniteApi.communication.notifications().then(function (res) {
+        var items = res.data || [];
+        tbody.innerHTML = '';
+        if (!items.length) {
+          tbody.innerHTML = '<tr data-noncount><td colspan="5" class="text-center text-secondary py-4">You have no notifications yet.</td></tr>';
+        }
+        items.forEach(function (n) {
+          var isRead = !!(n.is_read === 1 || n.is_read === true || n.is_read === '1');
+          var tr = document.createElement('tr');
+          tr.setAttribute('data-id', n.notification_id);
+          tr.setAttribute('data-read', isRead ? '1' : '0');
+          tr.innerHTML =
+            '<td>' + n.title + '</td>' +
+            '<td class="text-secondary small">' + (n.message || '') + '</td>' +
+            '<td>' + fmtWhen(n.created_at) + '</td>' +
+            '<td class="js-status-cell">' + (isRead
+              ? '<span class="badge-status active">Read</span>'
+              : '<span class="badge-status pending">Unread</span>') + '</td>' +
+            '<td class="text-end">' + (isRead ? '' :
+              '<button type="button" class="btn btn-sm btn-outline-brand js-mark-read"><i class="bi bi-check2"></i> Mark read</button>') +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('.js-mark-read').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var row = btn.closest('tr');
+            markRead(row.getAttribute('data-id'), row);
+          });
+        });
+
+        applyFilter();
+      }).catch(function (err) {
+        tbody.innerHTML = '<tr data-noncount><td colspan="5" class="text-center text-secondary py-4">Could not load notifications.</td></tr>';
+        loadError.textContent = 'Could not load notifications: ' + err.message;
+        loadError.classList.remove('d-none');
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    unreadOnly.addEventListener('change', applyFilter);
+
+    loadNotifications();
   })();
   </script>
 </body>

@@ -10,7 +10,9 @@ class Communication
     }
 
 
-    /*Announcement*/
+    /* =========================
+       ANNOUNCEMENTS
+       ========================= */
 
     public function getAnnouncements(): array
     {
@@ -107,7 +109,9 @@ class Communication
     }
 
 
-    /* NOTIFICATIONS */
+    /* =========================
+       NOTIFICATIONS
+       ========================= */
 
     public function getNotifications(
         int $userId
@@ -169,7 +173,9 @@ class Communication
     }
 
 
-    /*FEEDBACK*/
+    /* =========================
+       FEEDBACK
+       ========================= */
 
     public function getFeedback(): array
     {
@@ -265,7 +271,9 @@ class Communication
     }
 
 
-    /*ACTIVITY LOGS*/
+    /* =========================
+       ACTIVITY LOGS
+       ========================= */
 
     public function logActivity(
         int $userId,
@@ -319,7 +327,9 @@ class Communication
     }
 
 
-    /*FEEDBACK ANALYTICS*/
+    /* =========================
+       FEEDBACK ANALYTICS
+       ========================= */
 
     public function feedbackAnalytics(): array
     {

@@ -6,7 +6,9 @@ $action = $_GET["action"] ?? "";
 
 switch ($action) {
 
-    /*ANNOUNCEMENTS*/
+    /* =====================
+       ANNOUNCEMENTS
+       ===================== */
 
     case "announcements":
         $controller->announcements();
@@ -14,7 +16,7 @@ switch ($action) {
 
     case "create-announcement":
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
         $controller->createAnnouncement();
@@ -22,7 +24,7 @@ switch ($action) {
 
     case "update-announcement":
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
         $controller->updateAnnouncement(
@@ -32,7 +34,7 @@ switch ($action) {
 
     case "delete-announcement":
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
         $controller->deleteAnnouncement(
@@ -41,7 +43,9 @@ switch ($action) {
         break;
 
 
-    /*NOTIFICATIONS*/
+    /* =====================
+       NOTIFICATIONS
+       ===================== */
 
     case "notifications":
         $controller->notifications();
@@ -49,7 +53,7 @@ switch ($action) {
 
     case "create-notification":
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
         $controller->createNotification();
@@ -62,11 +66,13 @@ switch ($action) {
         break;
 
 
-    /*FEEDBACK*/
+    /* =====================
+       FEEDBACK
+       ===================== */
 
     case "feedback":
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
         $controller->feedback();
@@ -85,7 +91,7 @@ switch ($action) {
 
     case "update-feedback-status":
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
         $controller->updateFeedbackStatus(
@@ -94,10 +100,12 @@ switch ($action) {
         break;
 
 
-    /*ACTIVITY LOGS*/
+    /* =====================
+       ACTIVITY LOGS
+       ===================== */
 
     case "activity-logs":
-        RoleMiddleware::allow(["Admin"]);
+        RoleMiddleware::allow(["Administrator"]);
         $controller->activityLogs();
         break;
 
@@ -106,10 +114,12 @@ switch ($action) {
         break;
 
 
-    /*ANALYTICS*/
+    /* =====================
+       ANALYTICS
+       ===================== */
 
     case "analytics":
-        RoleMiddleware::allow(["Admin"]);
+        RoleMiddleware::allow(["Administrator"]);
         $controller->analytics();
         break;
 

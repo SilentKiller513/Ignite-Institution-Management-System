@@ -35,6 +35,7 @@
 
   <div class="nav-section-label">Courses</div>
   <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-classes.html"><i class="bi bi-diagram-3"></i> Classes</a>
   <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
   <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
 
@@ -107,8 +108,17 @@
           <h1>Send Notification</h1>
           <div class="crumbs"><a href="dashboard.html">Dashboard</a> / Notifications / Send Notification</div>
         </div>
-        
+
       </div>
+
+      <p class="text-secondary small">
+        The <code>notifications</code> table stores one row per recipient (there's no broadcast/audience column),
+        so "All Students" / "All Teachers" below sends one real notification row per person — this page fetches
+        the recipient list, then creates a notification for each one.
+      </p>
+
+      <div class="alert alert-danger d-none" id="notifFormError"></div>
+      <div class="alert alert-success d-none" id="notifFormSuccess"></div>
 
       <div class="panel">
         <div class="panel-title">Send Notification</div>
@@ -120,8 +130,6 @@
               <option value="" disabled selected>Select audience...</option>
               <option value="All Students">All Students</option>
               <option value="All Teachers">All Teachers</option>
-              <option value="Specific Course">Specific Course</option>
-              <option value="Specific Batch">Specific Batch</option>
               <option value="Specific Student">Specific Student</option>
             </select>
           </div>
@@ -130,26 +138,11 @@
             <input type="text" class="form-control" id="notifTitle" placeholder="e.g. Semester Break Notice" required>
           </div>
 
-          <div class="col-md-6 d-none" id="notifCourseWrap">
-            <label class="form-label small fw-semibold">Course</label>
-            <select class="form-select" id="notifCourse">
-              <option>Combined Mathematics</option>
-              <option>Physics</option>
-              <option>Chemistry</option>
-              <option>General English</option>
-            </select>
-          </div>
-          <div class="col-md-6 d-none" id="notifBatchWrap">
-            <label class="form-label small fw-semibold">Batch</label>
-            <select class="form-select" id="notifBatch">
-              <option>Batch 10</option>
-              <option>Batch 11</option>
-              <option>Batch 12</option>
-            </select>
-          </div>
           <div class="col-md-6 d-none" id="notifStudentWrap">
             <label class="form-label small fw-semibold">Student</label>
-            <input type="text" class="form-control" id="notifStudent" placeholder="Search student by name or ID...">
+            <select class="form-select" id="notifStudent">
+              <option value="" disabled selected>Loading students…</option>
+            </select>
           </div>
 
           <div class="col-md-12">
@@ -157,8 +150,8 @@
             <textarea class="form-control" id="notifMessage" rows="4" placeholder="" required></textarea>
           </div>
           <div class="col-12 mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-brand px-4">Send Notification</button>
-            <a href="notifications.html" class="btn btn-outline-brand px-4">Cancel</a>
+            <button type="submit" class="btn btn-brand px-4" id="notifSubmitBtn">Send Notification</button>
+            <a href="notifications.html" class="btn btn-outline-brand px-4">Back to Notifications</a>
           </div>
         </form>
       </div>
@@ -204,41 +197,95 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/api.js"></script>
   <script>
   (function () {
+    IgniteApi.requireAuth(['Administrator', 'Teacher']);
+
     var audienceSel = document.getElementById('notifAudience');
-    var courseWrap = document.getElementById('notifCourseWrap');
-    var batchWrap = document.getElementById('notifBatchWrap');
     var studentWrap = document.getElementById('notifStudentWrap');
+    var studentSelect = document.getElementById('notifStudent');
+    var formError = document.getElementById('notifFormError');
+    var formSuccess = document.getElementById('notifFormSuccess');
+    var submitBtn = document.getElementById('notifSubmitBtn');
 
     function syncTargeting() {
-      var v = audienceSel.value;
-      courseWrap.classList.toggle('d-none', v !== 'Specific Course');
-      batchWrap.classList.toggle('d-none', v !== 'Specific Batch');
-      studentWrap.classList.toggle('d-none', v !== 'Specific Student');
+      studentWrap.classList.toggle('d-none', audienceSel.value !== 'Specific Student');
     }
     audienceSel.addEventListener('change', syncTargeting);
     syncTargeting();
 
+    // Students are only listable by an Administrator/Teacher (RoleMiddleware on
+    // student "list"), which is exactly who is allowed to be on this page.
+    IgniteApi.student.list().then(function (res) {
+      var students = res.data || [];
+      studentSelect.innerHTML = '';
+      if (!students.length) {
+        studentSelect.innerHTML = '<option value="" disabled selected>No students found</option>';
+        return;
+      }
+      students.forEach(function (s) {
+        var opt = document.createElement('option');
+        opt.value = s.user_id;
+        opt.textContent = (s.first_name || '') + ' ' + (s.last_name || '') + ' (' + (s.username || s.student_number || ('#' + s.student_id)) + ')';
+        studentSelect.appendChild(opt);
+      });
+    }).catch(function () {
+      studentSelect.innerHTML = '<option value="" disabled selected>Could not load students</option>';
+    });
+
+    function sendTo(userIds, title, message) {
+      return Promise.all(userIds.map(function (userId) {
+        return IgniteApi.communication.createNotification({
+          user_id: userId,
+          title: title,
+          message: message,
+          notification_type: 'General'
+        });
+      }));
+    }
+
     document.getElementById('sendNotificationForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      formError.classList.add('d-none');
+      formSuccess.classList.add('d-none');
+
       var audience = audienceSel.value;
       var title = document.getElementById('notifTitle').value.trim();
-      if (!audience || !title) return;
+      var message = document.getElementById('notifMessage').value.trim();
+      if (!audience || !title || !message) return;
 
-      var detail = audience;
-      if (audience === 'Specific Course') detail = 'Course: ' + document.getElementById('notifCourse').value;
-      else if (audience === 'Specific Batch') detail = 'Batch: ' + document.getElementById('notifBatch').value;
-      else if (audience === 'Specific Student') {
-        var s = document.getElementById('notifStudent').value.trim();
-        detail = 'Student: ' + (s || 'Unspecified');
+      submitBtn.disabled = true;
+
+      var recipientsPromise;
+      if (audience === 'All Students') {
+        recipientsPromise = IgniteApi.student.list().then(function (res) {
+          return (res.data || []).map(function (s) { return s.user_id; });
+        });
+      } else if (audience === 'All Teachers') {
+        recipientsPromise = IgniteApi.teacher.list().then(function (res) {
+          return (res.data || []).map(function (t) { return t.user_id; });
+        });
+      } else {
+        var chosen = studentSelect.value;
+        recipientsPromise = Promise.resolve(chosen ? [chosen] : []);
       }
 
-      try {
-        sessionStorage.setItem('igniteNewNotification', JSON.stringify({ title: title, audience: detail }));
-      } catch (err) { /* sessionStorage unavailable — still redirect */ }
-
-      window.location.href = 'notifications.html';
+      recipientsPromise.then(function (userIds) {
+        if (!userIds.length) {
+          throw new Error('No recipients found for this audience.');
+        }
+        return sendTo(userIds, title, message).then(function () {
+          formSuccess.textContent = 'Sent to ' + userIds.length + ' recipient' + (userIds.length === 1 ? '' : 's') + '.';
+          formSuccess.classList.remove('d-none');
+          document.getElementById('sendNotificationForm').reset();
+          syncTargeting();
+        });
+      }).catch(function (err) {
+        IgniteApi.showError(formError, err);
+      }).finally(function () {
+        submitBtn.disabled = false;
+      });
     });
   })();
   </script>

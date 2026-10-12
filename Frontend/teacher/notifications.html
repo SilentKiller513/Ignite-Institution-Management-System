@@ -25,7 +25,7 @@
 
   <a class="nav-link " href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
   <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
-  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Courses</a>
+  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Classes</a>
   <a class="nav-link " href="assignments.html"><i class="bi bi-list-task"></i> Assignments</a>
   <a class="nav-link " href="student-progress.html"><i class="bi bi-graph-up"></i> Student Progress</a>
   <a class="nav-link " href="attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
@@ -96,36 +96,20 @@
         
       </div>
 
+      <div class="alert alert-danger d-none" id="notifPageError"></div>
+
       <div class="panel mb-4">
         <span class="panel-title">Announcements</span>
         <p class="text-secondary small">Announcements posted by the institute — visible to every teacher and student.</p>
-        <ul class="list-unstyled mb-0">
-          <li class="d-flex gap-3 py-3 border-bottom">
-            <span class="stat-icon bg-tint-amber flex-shrink-0"><i class="bi bi-megaphone"></i></span>
-            <div><div class="fw-semibold small">Mid-term exams schedule released</div><div class="text-secondary small">Invigilation duty roster shared separately by email.</div><div class="text-secondary" style="font-size:.75rem;">Posted 08 Aug 2026</div></div>
-          </li>
-          <li class="d-flex gap-3 py-3">
-            <span class="stat-icon bg-tint-coral flex-shrink-0"><i class="bi bi-calendar-x"></i></span>
-            <div><div class="fw-semibold small">Institute closed — Public Holiday</div><div class="text-secondary small">No classes on 15 August.</div><div class="text-secondary" style="font-size:.75rem;">Posted 05 Aug 2026</div></div>
-          </li>
+        <ul class="list-unstyled mb-0" id="announcementsList">
+          <li class="text-secondary small py-2">Loading…</li>
         </ul>
       </div>
       <div class="panel">
         <span class="panel-title">Your Notifications</span>
         <p class="text-secondary small">Alerts relevant to you — upcoming classes, staff meetings, payments, and timetable changes.</p>
-        <ul class="list-unstyled mb-0">
-          <li class="d-flex gap-3 py-3 border-bottom">
-            <span class="stat-icon bg-tint-ink flex-shrink-0"><i class="bi bi-calendar3"></i></span>
-            <div><div class="fw-semibold small">Upcoming class in 30 minutes</div><div class="text-secondary" style="font-size:.78rem;">Combined Mathematics &middot; Room 4B</div></div>
-          </li>
-          <li class="d-flex gap-3 py-3 border-bottom">
-            <span class="stat-icon bg-tint-amber flex-shrink-0"><i class="bi bi-people"></i></span>
-            <div><div class="fw-semibold small">Staff meeting — Wednesday, 3:00 PM</div><div class="text-secondary" style="font-size:.78rem;">Staff Room</div></div>
-          </li>
-          <li class="d-flex gap-3 py-3">
-            <span class="stat-icon bg-tint-teal flex-shrink-0"><i class="bi bi-cash-stack"></i></span>
-            <div><div class="fw-semibold small">Monthly salary processed</div><div class="text-secondary" style="font-size:.78rem;">2 days ago</div></div>
-          </li>
+        <ul class="list-unstyled mb-0" id="myNotificationsList">
+          <li class="text-secondary small py-2">Loading…</li>
         </ul>
       </div>
       <footer class="app-footer">
@@ -171,6 +155,72 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
-  
+  <script src="../assets/js/api.js"></script>
+  <script>
+  (function () {
+    var pageError = document.getElementById('notifPageError');
+    var announcementsList = document.getElementById('announcementsList');
+    var myNotificationsList = document.getElementById('myNotificationsList');
+
+    function timeAgo(s) {
+      if (!s) return '';
+      var then = new Date(s.replace(' ', 'T')).getTime();
+      if (isNaN(then)) return s;
+      var mins = Math.round((Date.now() - then) / 60000);
+      if (mins < 60) return mins <= 1 ? 'Just now' : mins + ' minutes ago';
+      var hrs = Math.round(mins / 60);
+      if (hrs < 24) return hrs === 1 ? '1 hour ago' : hrs + ' hours ago';
+      var days = Math.round(hrs / 24);
+      return days === 1 ? 'Yesterday' : days + ' days ago';
+    }
+
+    IgniteApi.requireAuth(['Teacher']).then(function (user) {
+      // Announcements posted for "All Teachers" (target_role = 2) or for
+      // everyone (target_role = null) — a teacher never sees Student-only ones.
+      IgniteApi.communication.announcements().then(function (res) {
+        var items = (res.data || []).filter(function (a) {
+          return a.status === 'Published' && (a.target_role === null || String(a.target_role) === '2');
+        });
+        announcementsList.innerHTML = '';
+        if (!items.length) {
+          announcementsList.innerHTML = '<li class="text-secondary small py-2">No announcements right now.</li>';
+        }
+        items.forEach(function (a, idx) {
+          var li = document.createElement('li');
+          li.className = 'd-flex gap-3 py-3' + (idx < items.length - 1 ? ' border-bottom' : '');
+          li.innerHTML =
+            '<span class="stat-icon bg-tint-amber flex-shrink-0"><i class="bi bi-megaphone"></i></span>' +
+            '<div><div class="fw-semibold small">' + a.title + '</div>' +
+            '<div class="text-secondary small">' + (a.content || '') + '</div></div>';
+          announcementsList.appendChild(li);
+        });
+      }).catch(function (err) {
+        pageError.textContent = 'Could not load announcements: ' + err.message;
+        pageError.classList.remove('d-none');
+      });
+
+      IgniteApi.communication.notifications().then(function (res) {
+        var items = res.data || [];
+        myNotificationsList.innerHTML = '';
+        if (!items.length) {
+          myNotificationsList.innerHTML = '<li class="text-secondary small py-2">You have no notifications yet.</li>';
+        }
+        items.forEach(function (n, idx) {
+          var li = document.createElement('li');
+          li.className = 'd-flex gap-3 py-3' + (idx < items.length - 1 ? ' border-bottom' : '');
+          li.innerHTML =
+            '<span class="stat-icon bg-tint-ink flex-shrink-0"><i class="bi bi-bell"></i></span>' +
+            '<div><div class="fw-semibold small">' + n.title + '</div>' +
+            '<div class="text-secondary small">' + (n.message || '') + '</div>' +
+            '<div class="text-secondary" style="font-size:.78rem;">' + timeAgo(n.created_at) + '</div></div>';
+          myNotificationsList.appendChild(li);
+        });
+      }).catch(function (err) {
+        pageError.textContent = 'Could not load your notifications: ' + err.message;
+        pageError.classList.remove('d-none');
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

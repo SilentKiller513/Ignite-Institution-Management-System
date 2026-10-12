@@ -35,6 +35,10 @@
 
   <div class="nav-section-label">Courses</div>
   <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+<<<<<<< Updated upstream
+=======
+  <a class="nav-link " href="courses-classes.html"><i class="bi bi-diagram-3"></i> Classes</a>
+>>>>>>> Stashed changes
   <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
   <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
 
@@ -110,14 +114,25 @@
         <a href="students-list.html" class="btn btn-brand btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Student</a>
       </div>
 
+<<<<<<< Updated upstream
+=======
+      <div class="alert alert-danger d-none" id="loadError"></div>
+
+>>>>>>> Stashed changes
       <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-3">
           <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start mb-3">
               <div class="stat-icon bg-tint-ink"><i class="bi bi-people"></i></div>
+<<<<<<< Updated upstream
               <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>4.2%</span>
             </div>
             <div class="stat-value">1,248</div>
+=======
+              <span class="stat-trend up d-none" id="statNewStudents"><i class="bi bi-arrow-up-short"></i><span></span></span>
+            </div>
+            <div class="stat-value" id="statStudents">&ndash;</div>
+>>>>>>> Stashed changes
             <div class="stat-label">Total Students</div>
           </div>
         </div>
@@ -125,9 +140,14 @@
           <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start mb-3">
               <div class="stat-icon bg-tint-teal"><i class="bi bi-person-badge"></i></div>
+<<<<<<< Updated upstream
               <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>1.1%</span>
             </div>
             <div class="stat-value">86</div>
+=======
+            </div>
+            <div class="stat-value" id="statTeachers">&ndash;</div>
+>>>>>>> Stashed changes
             <div class="stat-label">Total Teachers</div>
           </div>
         </div>
@@ -135,9 +155,14 @@
           <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start mb-3">
               <div class="stat-icon bg-tint-amber"><i class="bi bi-journal-bookmark"></i></div>
+<<<<<<< Updated upstream
               <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>2.6%</span>
             </div>
             <div class="stat-value">42</div>
+=======
+            </div>
+            <div class="stat-value" id="statCourses">&ndash;</div>
+>>>>>>> Stashed changes
             <div class="stat-label">Active Courses</div>
           </div>
         </div>
@@ -145,10 +170,16 @@
           <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start mb-3">
               <div class="stat-icon bg-tint-amber"><i class="bi bi-cash-stack"></i></div>
+<<<<<<< Updated upstream
               <span class="stat-trend up"><i class="bi bi-arrow-up-short"></i>6.4%</span>
             </div>
             <div class="stat-value">Rs. 612,000</div>
             <div class="stat-label">Total Revenue (this term)</div>
+=======
+            </div>
+            <div class="stat-value" id="statCollected">&ndash;</div>
+            <div class="stat-label">Collected This Month</div>
+>>>>>>> Stashed changes
           </div>
         </div>
       </div>
@@ -157,12 +188,21 @@
         <div class="col-lg-7">
           <div class="panel h-100">
             <span class="panel-title">Student Enrollment Trend</span>
+<<<<<<< Updated upstream
+=======
+            <div class="text-secondary small d-none" id="enrollmentEmpty">No registrations in the last 6 months.</div>
+>>>>>>> Stashed changes
             <div class="chart-box sm"><canvas id="enrollmentChart"></canvas></div>
           </div>
         </div>
         <div class="col-lg-5">
           <div class="panel h-100">
+<<<<<<< Updated upstream
             <span class="panel-title">Payment Analysis</span>
+=======
+            <span class="panel-title" id="feeChartTitle">Payment Analysis</span>
+            <div class="text-secondary small d-none" id="feeEmpty">No fees due or paid this month yet.</div>
+>>>>>>> Stashed changes
             <div class="chart-box sm"><canvas id="revenueChart"></canvas></div>
           </div>
         </div>
@@ -177,12 +217,18 @@
             </div>
             <div class="table-card">
               <table class="table mb-0">
+<<<<<<< Updated upstream
                 <thead><tr><th>Student</th><th>Course</th><th>Joined</th><th>Status</th></tr></thead>
                 <tbody>
                   <tr><td>Nadeesha Fernando</td><td>Grade 10</td><td>28 Jul 2026</td><td><span class="badge-status active">Active</span></td></tr>
                   <tr><td>Kasun Jayasuriya</td><td>A/L Science</td><td>27 Jul 2026</td><td><span class="badge-status pending">Pending</span></td></tr>
                   <tr><td>Ishara Wickrama</td><td>O/Level</td><td>25 Jul 2026</td><td><span class="badge-status active">Active</span></td></tr>
                   <tr><td>Tharindu Silva</td><td>A/L Science</td><td>22 Jul 2026</td><td><span class="badge-status inactive">Inactive</span></td></tr>
+=======
+                <thead><tr><th>Student</th><th>Class</th><th>Joined</th><th>Status</th></tr></thead>
+                <tbody id="recentStudentsBody">
+                  <tr><td colspan="4" class="text-secondary">Loading…</td></tr>
+>>>>>>> Stashed changes
                 </tbody>
               </table>
             </div>
@@ -191,6 +237,7 @@
         <div class="col-lg-5">
           <div class="panel h-100">
             <span class="panel-title">Recent Complaints</span>
+<<<<<<< Updated upstream
             <ul class="list-unstyled mb-3">
               <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
                 <div>
@@ -226,6 +273,13 @@
               </li>
             </ul>
             <a href="payments.html" class="small d-block mt-2">View outstanding fees</a>
+=======
+            <ul class="list-unstyled mb-3" id="recentComplaintsList"><li class="text-secondary small py-2">Loading…</li></ul>
+            <a href="complaints.html" class="small d-block mb-3">View all complaints</a>
+            <span class="panel-title">Pending Payments</span>
+            <ul class="list-unstyled mb-0" id="pendingPaymentsList"><li class="text-secondary small py-2">Loading…</li></ul>
+            <a href="payments.html" class="small d-block mt-2">View all payments</a>
+>>>>>>> Stashed changes
           </div>
         </div>
       </div>
@@ -236,11 +290,17 @@
             <span class="panel-title">Today's Classes</span>
             <div class="table-card">
               <table class="table mb-0">
+<<<<<<< Updated upstream
                 <thead><tr><th>Time</th><th>Course</th><th>Teacher</th><th>Room</th></tr></thead>
                 <tbody>
                   <tr><td>08:30</td><td>Combined Mathematics</td><td>Mr. D. Perera</td><td>Room 4B</td></tr>
                   <tr><td>10:00</td><td>Mathematics</td><td>Ms. R. Gunasekara</td><td>Room 2A</td></tr>
                   <tr><td>13:00</td><td>Physics</td><td>Mr. N. Alwis</td><td>Lab 1</td></tr>
+=======
+                <thead><tr><th>Time</th><th>Class</th><th>Teacher</th><th>Room</th></tr></thead>
+                <tbody id="todaysClassesBody">
+                  <tr><td colspan="4" class="text-secondary">Loading…</td></tr>
+>>>>>>> Stashed changes
                 </tbody>
               </table>
             </div>
@@ -248,6 +308,7 @@
         </div>
         <div class="col-lg-6">
           <div class="panel h-100">
+<<<<<<< Updated upstream
             <span class="panel-title">Fee Collection Snapshot</span>
             <div class="d-flex flex-column gap-3 mt-2">
               <div>
@@ -261,6 +322,21 @@
               <div>
                 <div class="d-flex justify-content-between small mb-1"><span>Pending Verification</span><span class="fw-semibold">Rs. 21,000</span></div>
                 <div class="progress" style="height:8px;"><div class="progress-bar" style="width:10%; background:var(--amber);"></div></div>
+=======
+            <span class="panel-title">Fee Collection Snapshot <span class="text-secondary fw-normal small" id="feeMonth"></span></span>
+            <div class="d-flex flex-column gap-3 mt-2">
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>Collected</span><span class="fw-semibold" id="feeCollected">&ndash;</span></div>
+                <div class="progress" style="height:8px;"><div class="progress-bar" id="feeCollectedBar" style="width:0%; background:var(--teal);"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>Outstanding</span><span class="fw-semibold" id="feeOutstanding">&ndash;</span></div>
+                <div class="progress" style="height:8px;"><div class="progress-bar" id="feeOutstandingBar" style="width:0%; background:var(--coral);"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>Pending Verification</span><span class="fw-semibold" id="feePending">&ndash;</span></div>
+                <div class="progress" style="height:8px;"><div class="progress-bar" id="feePendingBar" style="width:0%; background:var(--amber);"></div></div>
+>>>>>>> Stashed changes
               </div>
             </div>
           </div>
@@ -309,6 +385,7 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+<<<<<<< Updated upstream
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var inkColor = '#1F2A37', amber = '#E8A33D', teal = '#2E8B82', coral = '#C25142';
@@ -351,6 +428,155 @@
         }
       });
     });
+=======
+  <script src="../assets/js/api.js"></script>
+  <script>
+    (function () {
+      var inkColor = '#1F2A37', amber = '#E8A33D', teal = '#2E8B82', coral = '#C25142';
+      var loadError = document.getElementById('loadError');
+      var charts = [];
+
+      function $(id) { return document.getElementById(id); }
+      function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function fmtMoney(n) { return 'Rs. ' + Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 }); }
+      function fmtDate(d) {
+        if (!d) return '–';
+        var dt = new Date(String(d).replace(' ', 'T'));
+        return isNaN(dt) ? esc(d) : dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+      function fmtTime(t) { return t ? String(t).slice(0, 5) : '–'; }
+      function shortName(first, last) { return (first || '') + (last ? ' ' + last.charAt(0) + '.' : ''); }
+      function daysAgo(d) {
+        var dt = new Date(String(d || '').replace(' ', 'T'));
+        if (isNaN(dt)) return '';
+        var n = Math.floor((Date.now() - dt.getTime()) / 86400000);
+        return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago';
+      }
+      function statusClass(st) {
+        return st === 'Active' ? 'active' : st === 'Inactive' || st === 'Suspended' ? 'inactive' : 'pending';
+      }
+      function emptyRow(cols, msg) { return '<tr><td colspan="' + cols + '" class="text-secondary">' + msg + '</td></tr>'; }
+      function emptyLi(msg) { return '<li class="text-secondary small py-2">' + msg + '</li>'; }
+
+      function renderStats(t) {
+        setText('statStudents', Number(t.students).toLocaleString());
+        setText('statTeachers', Number(t.teachers).toLocaleString());
+        setText('statCourses', Number(t.active_courses).toLocaleString());
+        setText('statCollected', fmtMoney(t.collected));
+        if (t.new_students > 0) {
+          var badge = $('statNewStudents');
+          badge.querySelector('span').textContent = '+' + t.new_students + ' this month';
+          badge.classList.remove('d-none');
+        }
+      }
+
+      function renderCharts(d) {
+        var enr = d.enrollment_chart;
+        var enrTotal = enr.data.reduce(function (a, b) { return a + b; }, 0);
+        if (enrTotal === 0) $('enrollmentEmpty').classList.remove('d-none');
+        charts.push(new Chart($('enrollmentChart'), {
+          type: 'line',
+          data: {
+            labels: enr.labels,
+            datasets: [{
+              label: 'New Enrollments', data: enr.data,
+              borderColor: inkColor, backgroundColor: 'rgba(31,42,55,0.08)',
+              fill: true, tension: 0.35, pointRadius: 3
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EDE7DA' } },
+              x: { grid: { display: false } }
+            }
+          }
+        }));
+
+        var f = d.fees;
+        setText('feeChartTitle', 'Payment Analysis · ' + f.month);
+        setText('feeMonth', '· ' + f.month);
+        var total = f.collected + f.outstanding + f.pending_verification;
+        if (total === 0) $('feeEmpty').classList.remove('d-none');
+        charts.push(new Chart($('revenueChart'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Collected', 'Outstanding', 'Pending Verification'],
+            datasets: [{
+              data: [f.collected, f.outstanding, f.pending_verification],
+              backgroundColor: [teal, coral, amber], borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }, cutout: '65%'
+          }
+        }));
+
+        setText('feeCollected', fmtMoney(f.collected));
+        setText('feeOutstanding', fmtMoney(f.outstanding));
+        setText('feePending', fmtMoney(f.pending_verification));
+        function pct(v) { return total > 0 ? (v / total * 100).toFixed(1) + '%' : '0%'; }
+        $('feeCollectedBar').style.width = pct(f.collected);
+        $('feeOutstandingBar').style.width = pct(f.outstanding);
+        $('feePendingBar').style.width = pct(f.pending_verification);
+      }
+
+      function renderLists(d) {
+        $('recentStudentsBody').innerHTML = d.recent_students.length
+          ? d.recent_students.map(function (s) {
+              return '<tr><td>' + esc(s.name) + '</td><td>' + (s.class ? esc(s.class) : '<span class="text-secondary">Not enrolled</span>') +
+                '</td><td>' + fmtDate(s.joined) + '</td><td><span class="badge-status ' + statusClass(s.status) + '">' + esc(s.status) + '</span></td></tr>';
+            }).join('')
+          : emptyRow(4, 'No students registered yet.');
+
+        $('recentComplaintsList').innerHTML = d.recent_complaints.length
+          ? d.recent_complaints.map(function (c, i, a) {
+              var open = c.status !== 'Resolved' && c.status !== 'Rejected';
+              return '<li class="d-flex justify-content-between align-items-center py-2' + (i < a.length - 1 ? ' border-bottom' : '') + '"><div>' +
+                '<div class="fw-semibold small">' + esc(c.subject) + '</div>' +
+                '<div class="text-secondary" style="font-size:.78rem;">Reported by ' + esc(shortName(c.first_name, c.last_name)) + ' · ' + daysAgo(c.submitted_at) + '</div>' +
+                '</div><span class="badge-status ' + (open ? 'pending' : c.status === 'Resolved' ? 'active' : 'inactive') + '">' + esc(open ? 'Open' : c.status) + '</span></li>';
+            }).join('')
+          : emptyLi('No complaints filed.');
+
+        $('pendingPaymentsList').innerHTML = d.pending_payments.length
+          ? d.pending_payments.map(function (p, i, a) {
+              return '<li class="d-flex justify-content-between align-items-center py-2' + (i < a.length - 1 ? ' border-bottom' : '') + '"><div>' +
+                '<div class="fw-semibold small">' + esc(p.first_name + ' ' + p.last_name) + ' — ' + esc(p.class_name) + '</div>' +
+                '<div class="text-secondary" style="font-size:.78rem;">' + fmtMoney(p.amount) + ' · Submitted ' + fmtDate(p.payment_date) + '</div>' +
+                '</div><span class="badge-status pending">Verify</span></li>';
+            }).join('')
+          : emptyLi('No payments waiting for verification.');
+
+        $('todaysClassesBody').innerHTML = d.todays_classes.length
+          ? d.todays_classes.map(function (c) {
+              return '<tr><td>' + fmtTime(c.start_time) + '–' + fmtTime(c.end_time) + '</td><td>' + esc(c.class_name) + '</td><td>' +
+                esc(c.first_name + ' ' + c.last_name) + '</td><td>' + (c.room_name ? esc(c.room_name) : '–') + '</td></tr>';
+            }).join('')
+          : emptyRow(4, 'No classes scheduled for today.');
+      }
+
+      IgniteApi.requireAuth(['Administrator']).then(function () {
+        return IgniteApi.reports.overview();
+      }).then(function (res) {
+        var d = res.data;
+        renderStats(d.totals);
+        renderCharts(d);
+        renderLists(d);
+      }).catch(function (err) {
+        IgniteApi.showError(loadError, err);
+        ['recentStudentsBody', 'todaysClassesBody'].forEach(function (id) { $(id).innerHTML = emptyRow(4, 'Could not load.'); });
+        ['recentComplaintsList', 'pendingPaymentsList'].forEach(function (id) { $(id).innerHTML = emptyLi('Could not load.'); });
+      });
+    })();
+>>>>>>> Stashed changes
   </script>
 </body>
 </html>
