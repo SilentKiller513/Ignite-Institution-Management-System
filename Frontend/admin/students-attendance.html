@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Attendance · IgnITe</title>
 
-  <!-- Bootstrap-->
+  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -35,6 +35,7 @@
 
   <div class="nav-section-label">Courses</div>
   <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-classes.html"><i class="bi bi-diagram-3"></i> Classes</a>
   <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
   <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
 
@@ -110,16 +111,27 @@
         <a href="#" id="btnMarkAttendance" class="btn btn-brand btn-sm" data-bs-toggle="modal" data-bs-target="#attendanceModal"><i class="bi bi-plus-lg me-1"></i>Mark Attendance</a>
       </div>
 
+      <div class="alert alert-danger d-none" id="attendanceLoadError"></div>
+
       <div class="panel mb-3">
         <div class="row g-2 align-items-center">
-          <div class="col-md-5">
-            <input type="text" class="form-control form-control-sm" id="attendanceSearch" placeholder="Search...">
+          <div class="col-md-3">
+            <input type="text" class="form-control form-control-sm" id="attendanceSearch" placeholder="Search student...">
           </div>
           <div class="col-md-3">
+            <select class="form-select form-select-sm" id="attendanceClassFilter">
+              <option value="">All Classes</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <input type="date" class="form-control form-control-sm" id="attendanceDateFilter">
+          </div>
+          <div class="col-md-2">
             <select class="form-select form-select-sm" id="attendanceStatusFilter">
               <option value="">All Status</option>
-              <option value="active">Present</option>
-              <option value="inactive">Absent</option>
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+              <option value="Late">Late</option>
             </select>
           </div>
           <div class="col-md-2">
@@ -130,22 +142,14 @@
 
       <div class="table-card">
         <table class="table mb-0" id="attendanceTable">
-          <thead><tr><th>Date</th><th>Student</th><th>Course</th><th>Status</th><th class='text-end'>Actions</th></tr></thead>
+          <thead><tr><th>Date</th><th>Student</th><th>Course</th><th style="width:160px;">Status</th><th class='text-end'>Actions</th></tr></thead>
           <tbody>
-            <tr data-status="active" data-row-label="Nadeesha Fernando's attendance record"><td>02 Aug 2026</td><td>Nadeesha Fernando</td><td>Combined Mathematics</td><td><span class="badge-status active">Present</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
-<tr data-status="inactive" data-row-label="Kasun Jayasuriya's attendance record"><td>02 Aug 2026</td><td>Kasun Jayasuriya</td><td>Combined Mathematics</td><td><span class="badge-status inactive">Absent</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
-<tr data-status="active" data-row-label="Ishara Wickrama's attendance record"><td>02 Aug 2026</td><td>Ishara Wickrama</td><td>Combined Mathematics</td><td><span class="badge-status active">Present</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
-
+            <tr><td colspan="5" class="text-secondary text-center py-4">Loading attendance…</td></tr>
           </tbody>
         </table>
       </div>
       <div class="d-flex justify-content-between align-items-center mt-3">
-        <span class="text-secondary small" id="attendanceCount">Showing 3 of 3 records</span>
-        <nav><ul class="pagination pagination-sm mb-0">
-          <li class="page-item disabled"><a class="page-link" href="#">Prev</a></li>
-          <li class="page-item active"><a class="page-link" href="#">1</a></li>
-          <li class="page-item"><a class="page-link" href="#">Next</a></li>
-        </ul></nav>
+        <span class="text-secondary small" id="attendanceCount">Showing 0 of 0 records</span>
       </div>
       <footer class="app-footer">
         <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
@@ -194,29 +198,30 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
+          <div class="alert alert-danger d-none" id="attendanceFormError"></div>
           <form id="attendanceForm">
             <div class="row g-3 mb-3">
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Course</label>
-                <select class="form-select" id="attendanceCourse">
-                  <option value="Combined Mathematics">Combined Mathematics (A/L Science)</option>
-                  <option value="Mathematics">Mathematics (O/Level)</option>
-                  <option value="Physics">Physics (A/L Science)</option>
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold">Class</label>
+                <select class="form-select" id="attendanceClass" required>
+                  <option value="">Select a class…</option>
                 </select>
               </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Batch</label>
-                <select class="form-select" id="attendanceBatch">
-                  <option value="Batch 09">Batch 09</option>
-                  <option value="Batch 12">Batch 12</option>
-                  <option value="Batch 14">Batch 14</option>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Session</label>
+                <select class="form-select" id="attendanceSession" required disabled>
+                  <option value="">Select class first…</option>
                 </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-semibold">Date</label>
+                <input type="date" class="form-control" id="attendanceDate" required>
               </div>
             </div>
-            <button type="button" class="btn btn-outline-brand btn-sm mb-3" id="btnLoadRoster"><i class="bi bi-people me-1"></i>Load Students</button>
+            <button type="button" class="btn btn-outline-brand btn-sm mb-3" id="btnLoadRoster" disabled><i class="bi bi-people me-1"></i>Load Students</button>
             <div id="rosterList" class="table-card mb-3" style="display:none;">
               <table class="table mb-0">
-                <thead><tr><th>Student</th><th style="width:160px;">Attendance</th></tr></thead>
+                <thead><tr><th>Student</th><th style="width:260px;">Attendance</th></tr></thead>
                 <tbody id="rosterBody"></tbody>
               </table>
             </div>
@@ -234,65 +239,261 @@
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/api.js"></script>
   <script>
   (function () {
+    IgniteApi.requireAuth(['Administrator']);
+
     var tbody = document.querySelector('#attendanceTable tbody');
     var countEl = document.getElementById('attendanceCount');
-    Ignite.bindTableFilter({
-      searchInput: document.getElementById('attendanceSearch'),
-      statusSelect: document.getElementById('attendanceStatusFilter'),
-      filterBtn: document.getElementById('attendanceFilterBtn'),
-      tbody: tbody, countEl: countEl
+    var loadError = document.getElementById('attendanceLoadError');
+
+    var searchInput = document.getElementById('attendanceSearch');
+    var classFilter = document.getElementById('attendanceClassFilter');
+    var dateFilter = document.getElementById('attendanceDateFilter');
+    var statusFilter = document.getElementById('attendanceStatusFilter');
+    var filterBtn = document.getElementById('attendanceFilterBtn');
+
+    var todayStr = new Date().toISOString().slice(0, 10);
+    document.getElementById('attendanceDate').value = todayStr;
+
+    var allClasses = [];       // from teacher.classes()
+    var allTimetable = [];     // from teacher.timetable()
+    var currentRows = [];      // last loaded attendance records
+
+    function fmtDate(d) {
+      var dt = new Date(d + 'T00:00:00');
+      return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function renderRows() {
+      var q = (searchInput.value || '').trim().toLowerCase();
+      var statusValue = statusFilter.value;
+      var rows = currentRows.filter(function (r) {
+        var name = (r.first_name + ' ' + r.last_name).toLowerCase();
+        var matchesQ = !q || name.indexOf(q) !== -1;
+        var matchesStatus = !statusValue || r.status === statusValue;
+        return matchesQ && matchesStatus;
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-secondary text-center py-4">No attendance records found.</td></tr>';
+        countEl.textContent = 'Showing 0 of ' + currentRows.length + ' records';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function (r) {
+        var name = r.first_name + ' ' + r.last_name;
+        return '<tr data-id="' + r.attendance_id + '">' +
+          '<td>' + fmtDate(r.attendance_date) + '</td>' +
+          '<td>' + name + '</td>' +
+          '<td>' + (r.course_name || '') + '</td>' +
+          '<td><select class="form-select form-select-sm js-status-select">' +
+            ['Present', 'Absent', 'Late'].map(function (s) {
+              return '<option value="' + s + '"' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
+            }).join('') +
+          '</select></td>' +
+          '<td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td>' +
+          '</tr>';
+      }).join('');
+      countEl.textContent = 'Showing ' + rows.length + ' of ' + currentRows.length + ' records';
+    }
+
+    function loadAttendance() {
+      loadError.classList.add('d-none');
+      tbody.innerHTML = '<tr><td colspan="5" class="text-secondary text-center py-4">Loading attendance…</td></tr>';
+      IgniteApi.student.allAttendance(classFilter.value || null, dateFilter.value || null)
+        .then(function (res) {
+          currentRows = res.data || [];
+          renderRows();
+        })
+        .catch(function (err) {
+          currentRows = [];
+          tbody.innerHTML = '';
+          IgniteApi.showError(loadError, err);
+          countEl.textContent = 'Showing 0 of 0 records';
+        });
+    }
+
+    tbody.addEventListener('change', function (e) {
+      var select = e.target.closest('.js-status-select');
+      if (!select) return;
+      var row = select.closest('tr');
+      var id = row.getAttribute('data-id');
+      IgniteApi.student.updateAttendance(id, { status: select.value })
+        .then(function () {
+          var rec = currentRows.find(function (r) { return String(r.attendance_id) === String(id); });
+          if (rec) rec.status = select.value;
+        })
+        .catch(function (err) {
+          window.alert(err.message || 'Could not update attendance.');
+          loadAttendance();
+        });
     });
-    Ignite.bindDelete(tbody, countEl);
 
-    var ROSTER = {
-      'Batch 09': ['Ishara Wickrama', 'Sanduni Perera'],
-      'Batch 12': ['Nadeesha Fernando', 'Ruwan Bandara'],
-      'Batch 14': ['Kasun Jayasuriya', 'Tharindu Silva']
-    };
+    tbody.addEventListener('click', function (e) {
+      var btn = e.target.closest('.js-delete-row');
+      if (!btn) return;
+      e.preventDefault();
+      var row = btn.closest('tr');
+      var id = row.getAttribute('data-id');
+      if (!window.confirm('Delete this attendance record? This cannot be undone.')) return;
+      IgniteApi.student.removeAttendance(id)
+        .then(function () {
+          currentRows = currentRows.filter(function (r) { return String(r.attendance_id) !== String(id); });
+          renderRows();
+        })
+        .catch(function (err) {
+          window.alert(err.message || 'Could not delete attendance record.');
+        });
+    });
 
+    searchInput.addEventListener('input', renderRows);
+    statusFilter.addEventListener('change', renderRows);
+    filterBtn.addEventListener('click', function (e) { e.preventDefault(); loadAttendance(); });
+    classFilter.addEventListener('change', loadAttendance);
+    dateFilter.addEventListener('change', loadAttendance);
+
+    // ---- Mark Attendance modal ----
+    var modalClassSelect = document.getElementById('attendanceClass');
+    var sessionSelect = document.getElementById('attendanceSession');
+    var dateInput = document.getElementById('attendanceDate');
+    var loadRosterBtn = document.getElementById('btnLoadRoster');
     var rosterList = document.getElementById('rosterList');
     var rosterBody = document.getElementById('rosterBody');
     var saveBtn = document.getElementById('btnSaveAttendance');
+    var formError = document.getElementById('attendanceFormError');
 
-    document.getElementById('btnLoadRoster').addEventListener('click', function () {
-      var batch = document.getElementById('attendanceBatch').value;
-      var students = ROSTER[batch] || [];
-      rosterBody.innerHTML = students.map(function (name) {
-        return '<tr><td>' + name + '</td><td>' +
-          '<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="att-' + name.replace(/\s+/g, '') + '" value="Present" checked><label class="form-check-label small">Present</label></div>' +
-          '<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="att-' + name.replace(/\s+/g, '') + '" value="Absent"><label class="form-check-label small">Absent</label></div>' +
-          '</td></tr>';
+    function populateClassFilters() {
+      var options = '<option value="">All Classes</option>' + allClasses.map(function (c) {
+        return '<option value="' + c.class_id + '">' + c.class_name + ' — ' + c.course_name + '</option>';
       }).join('');
-      rosterList.style.display = students.length ? '' : 'none';
-      saveBtn.disabled = students.length === 0;
+      classFilter.innerHTML = options;
+
+      modalClassSelect.innerHTML = '<option value="">Select a class…</option>' + allClasses.map(function (c) {
+        return '<option value="' + c.class_id + '">' + c.class_name + ' — ' + c.course_name + '</option>';
+      }).join('');
+    }
+
+    modalClassSelect.addEventListener('change', function () {
+      var classId = modalClassSelect.value;
+      rosterList.style.display = 'none';
+      rosterBody.innerHTML = '';
+      saveBtn.disabled = true;
+
+      if (!classId) {
+        sessionSelect.innerHTML = '<option value="">Select class first…</option>';
+        sessionSelect.disabled = true;
+        loadRosterBtn.disabled = true;
+        return;
+      }
+
+      var sessions = allTimetable.filter(function (t) { return String(t.class_id) === String(classId); });
+      if (!sessions.length) {
+        sessionSelect.innerHTML = '<option value="">No sessions scheduled for this class</option>';
+        sessionSelect.disabled = true;
+        loadRosterBtn.disabled = true;
+        return;
+      }
+
+      sessionSelect.innerHTML = sessions.map(function (t) {
+        return '<option value="' + t.timetable_id + '">' + t.day_of_week + ' ' + t.start_time.slice(0, 5) + '–' + t.end_time.slice(0, 5) + (t.room_name ? ' (' + t.room_name + ')' : '') + '</option>';
+      }).join('');
+      sessionSelect.disabled = false;
+      loadRosterBtn.disabled = false;
+    });
+
+    loadRosterBtn.addEventListener('click', function () {
+      formError.classList.add('d-none');
+      var classId = modalClassSelect.value;
+      if (!classId) return;
+
+      IgniteApi.student.classRoster(classId)
+        .then(function (res) {
+          var students = res.data || [];
+          if (!students.length) {
+            rosterBody.innerHTML = '<tr><td colspan="2" class="text-secondary text-center py-3">No students enrolled in this class.</td></tr>';
+            rosterList.style.display = '';
+            saveBtn.disabled = true;
+            return;
+          }
+          rosterBody.innerHTML = students.map(function (s) {
+            var name = s.first_name + ' ' + s.last_name;
+            var group = 'att-' + s.student_id;
+            return '<tr data-student-id="' + s.student_id + '"><td>' + name + '</td><td>' +
+              ['Present', 'Absent', 'Late'].map(function (status, i) {
+                return '<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="' + group + '" value="' + status + '"' + (i === 0 ? ' checked' : '') + '><label class="form-check-label small">' + status + '</label></div>';
+              }).join('') +
+              '</td></tr>';
+          }).join('');
+          rosterList.style.display = '';
+          saveBtn.disabled = false;
+        })
+        .catch(function (err) {
+          IgniteApi.showError(formError, err);
+        });
     });
 
     document.getElementById('attendanceForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      var course = document.getElementById('attendanceCourse').value;
-      var today = new Date();
-      var dateStr = String(today.getDate()).padStart(2, '0') + ' ' +
-        today.toLocaleString('en-US', { month: 'short' }) + ' ' + today.getFullYear();
-      rosterBody.querySelectorAll('tr').forEach(function (row) {
-        var name = row.children[0].textContent.trim();
+      formError.classList.add('d-none');
+
+      var timetableId = sessionSelect.value;
+      var date = dateInput.value;
+      if (!timetableId || !date) {
+        IgniteApi.showError(formError, new Error('Please pick a session and a date.'));
+        return;
+      }
+
+      var rows = rosterBody.querySelectorAll('tr[data-student-id]');
+      if (!rows.length) return;
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+
+      var promises = Array.prototype.map.call(rows, function (row) {
+        var studentId = row.getAttribute('data-student-id');
         var checked = row.querySelector('input[type=radio]:checked');
         var status = checked ? checked.value : 'Present';
-        var statusClass = status === 'Present' ? 'active' : 'inactive';
-        var tr = document.createElement('tr');
-        tr.setAttribute('data-status', statusClass);
-        tr.setAttribute('data-row-label', name + "'s attendance record");
-        tr.innerHTML = '<td>' + dateStr + '</td><td>' + name + '</td><td>' + course + '</td>' +
-          '<td><span class="badge-status ' + statusClass + '">' + status + '</span></td>' +
-          '<td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-row"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td>';
-        tbody.appendChild(tr);
+        return IgniteApi.student.createAttendance({
+          student_id: studentId,
+          timetable_id: timetableId,
+          attendance_date: date,
+          status: status
+        });
       });
-      Ignite.updateCount(tbody, countEl);
-      bootstrap.Modal.getInstance(document.getElementById('attendanceModal')).hide();
-      rosterList.style.display = 'none';
-      rosterBody.innerHTML = '';
-      saveBtn.disabled = true;
+
+      Promise.all(promises)
+        .then(function () {
+          bootstrap.Modal.getInstance(document.getElementById('attendanceModal')).hide();
+          rosterList.style.display = 'none';
+          rosterBody.innerHTML = '';
+          modalClassSelect.value = '';
+          sessionSelect.innerHTML = '<option value="">Select class first…</option>';
+          sessionSelect.disabled = true;
+          loadRosterBtn.disabled = true;
+          loadAttendance();
+        })
+        .catch(function (err) {
+          IgniteApi.showError(formError, err);
+        })
+        .then(function () {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Attendance';
+        });
+    });
+
+    Promise.all([
+      IgniteApi.teacher.classes(),
+      IgniteApi.teacher.timetable()
+    ]).then(function (results) {
+      allClasses = results[0].data || [];
+      allTimetable = results[1].data || [];
+      populateClassFilters();
+      loadAttendance();
+    }).catch(function (err) {
+      IgniteApi.showError(loadError, err);
+      tbody.innerHTML = '';
     });
   })();
   </script>

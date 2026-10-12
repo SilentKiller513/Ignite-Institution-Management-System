@@ -311,4 +311,89 @@ class Student
 
         return $stmt->execute([$id]);
     }
+
+
+    /* =========================
+       ATTENDANCE — admin/teacher wide views
+       (used by admin/students-attendance.html and teacher/attendance.html,
+       which need "every record for this class/date", not just one student's)
+       ========================= */
+
+    public function getClassRoster(
+        int $classId
+    ): array {
+
+        $stmt = $this->db->prepare("
+            SELECT
+                s.student_id,
+                s.student_number,
+                s.first_name,
+                s.last_name
+            FROM enrollments e
+            INNER JOIN students s
+                ON e.student_id = s.student_id
+            WHERE e.class_id = ?
+                AND e.status = 'Active'
+            ORDER BY s.first_name, s.last_name
+        ");
+
+        $stmt->execute([$classId]);
+
+        return $stmt->fetchAll();
+    }
+
+    public function getAllAttendance(
+        ?int $classId = null,
+        ?string $date = null
+    ): array {
+
+        $sql = "
+            SELECT
+                a.attendance_id,
+                a.student_id,
+                a.timetable_id,
+                a.attendance_date,
+                a.status,
+                a.remarks,
+                s.first_name,
+                s.last_name,
+                s.student_number,
+                c.class_id,
+                c.class_name,
+                co.course_name
+            FROM attendance a
+            INNER JOIN students s
+                ON a.student_id = s.student_id
+            INNER JOIN timetables t
+                ON a.timetable_id = t.timetable_id
+            INNER JOIN classes c
+                ON t.class_id = c.class_id
+            INNER JOIN courses co
+                ON c.course_id = co.course_id
+            WHERE 1 = 1
+        ";
+
+        $params = [];
+
+        if ($classId !== null) {
+            $sql .= " AND c.class_id = ?";
+            $params[] = $classId;
+        }
+
+        if ($date !== null && $date !== "") {
+            $sql .= " AND a.attendance_date = ?";
+            $params[] = $date;
+        }
+
+        $sql .= "
+            ORDER BY
+                a.attendance_date DESC,
+                a.attendance_id DESC
+        ";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->fetchAll();
+    }
 }

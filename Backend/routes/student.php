@@ -9,7 +9,7 @@ switch ($action) {
     case "list":
 
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
 
@@ -29,7 +29,7 @@ switch ($action) {
     case "create":
 
         RoleMiddleware::allow([
-            "Admin"
+            "Administrator"
         ]);
 
         $controller->create();
@@ -39,7 +39,7 @@ switch ($action) {
     case "update":
 
         RoleMiddleware::allow([
-            "Admin"
+            "Administrator"
         ]);
 
         $controller->update(
@@ -52,7 +52,7 @@ switch ($action) {
     case "delete":
 
         RoleMiddleware::allow([
-            "Admin"
+            "Administrator"
         ]);
 
         $controller->delete(
@@ -73,8 +73,13 @@ switch ($action) {
 
     case "create-enrollment":
 
+        // A Student may self-enroll into a class (see
+        // StudentController::createEnrollment, which forces student_id to
+        // the caller's own record regardless of what's submitted).
+        // Administrator can still enroll a student on their behalf.
         RoleMiddleware::allow([
-            "Admin"
+            "Administrator",
+            "Student"
         ]);
 
         $controller->createEnrollment();
@@ -84,7 +89,7 @@ switch ($action) {
     case "update-enrollment":
 
         RoleMiddleware::allow([
-            "Admin"
+            "Administrator"
         ]);
 
         $controller->updateEnrollment(
@@ -97,7 +102,7 @@ switch ($action) {
     case "delete-enrollment":
 
         RoleMiddleware::allow([
-            "Admin"
+            "Administrator"
         ]);
 
         $controller->deleteEnrollment(
@@ -119,7 +124,7 @@ switch ($action) {
     case "create-attendance":
 
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
 
@@ -130,7 +135,7 @@ switch ($action) {
     case "update-attendance":
 
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
 
@@ -144,7 +149,7 @@ switch ($action) {
     case "delete-attendance":
 
         RoleMiddleware::allow([
-            "Admin",
+            "Administrator",
             "Teacher"
         ]);
 
@@ -152,6 +157,28 @@ switch ($action) {
             (int) ($_GET["id"] ?? 0)
         );
 
+        break;
+
+
+    case "class-roster":
+
+        RoleMiddleware::allow([
+            "Administrator",
+            "Teacher"
+        ]);
+
+        $controller->classRoster();
+        break;
+
+
+    case "all-attendance":
+
+        RoleMiddleware::allow([
+            "Administrator",
+            "Teacher"
+        ]);
+
+        $controller->allAttendance();
         break;
 
 
