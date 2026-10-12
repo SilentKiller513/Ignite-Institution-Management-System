@@ -24,7 +24,7 @@
   <span class="role-tag">Student</span>
 
   <a class="nav-link " href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
-  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Courses</a>
+  <a class="nav-link " href="courses.html"><i class="bi bi-journal-bookmark"></i> My Classes</a>
   <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> My Timetable</a>
   <a class="nav-link " href="assignments.html"><i class="bi bi-list-task"></i> Assignments</a>
   <a class="nav-link active" href="my-progress.html"><i class="bi bi-graph-up"></i> My Progress</a>
@@ -94,279 +94,16 @@
           <h1>My Progress</h1>
           <div class="crumbs">Dashboard / My Progress</div>
         </div>
-        
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-brand btn-sm" id="exportProgressBtn" disabled>
+            <i class="bi bi-download me-1"></i>Export PDF
+          </button>
+        </div>
       </div>
-<div class="row g-4">
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="detail-maths" style="cursor:pointer;">
-            <div class="course-cover cover-tint-1"><i class="bi bi-calculator"></i></div>
-            <div class="course-body">
-              <div class="course-title">Combined Mathematics</div>
-              <div class="course-meta">Mr. D. Perera</div>
-              <div class="course-progress-row">
-                <div class="d-flex justify-content-between small text-secondary mb-1"><span>Overall Progress</span><span>78%</span></div>
-                <div class="progress-thin"><span style="width:78%;"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="panel mt-2 collapse" id="detail-maths" style="border-color:var(--amber);">
-            <span class="panel-title">Breakdown — Combined Mathematics</span>
-            
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 1 — Trigonometry</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:90%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">90%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 2 — Statistics</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:85%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">85%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 3 — Vectors</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:Not graded yet — 0%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">Not graded yet — 0%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Attendance</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:76%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">76%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Quiz Average</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:72%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">72%</span>
-                </div>
-              </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="detail-algo" style="cursor:pointer;">
-            <div class="course-cover cover-tint-2"><i class="bi bi-code-slash"></i></div>
-            <div class="course-body">
-              <div class="course-title">Algorithms & Data Structures</div>
-              <div class="course-meta">Mr. D. Perera</div>
-              <div class="course-progress-row">
-                <div class="d-flex justify-content-between small text-secondary mb-1"><span>Overall Progress</span><span>64%</span></div>
-                <div class="progress-thin"><span style="width:64%;"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="panel mt-2 collapse" id="detail-algo" style="border-color:var(--amber);">
-            <span class="panel-title">Breakdown — Algorithms & Data Structures</span>
-            
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 1 — Big-O Analysis</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:88%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">88%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 2 — Sorting Visualiser</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:Not graded yet — 0%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">Not graded yet — 0%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Attendance</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:70%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">70%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Quiz Average</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:65%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">65%</span>
-                </div>
-              </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="detail-physics" style="cursor:pointer;">
-            <div class="course-cover cover-tint-3"><i class="bi bi-magnet"></i></div>
-            <div class="course-body">
-              <div class="course-title">Physics</div>
-              <div class="course-meta">Mr. N. Alwis</div>
-              <div class="course-progress-row">
-                <div class="d-flex justify-content-between small text-secondary mb-1"><span>Overall Progress</span><span>85%</span></div>
-                <div class="progress-thin"><span style="width:85%;"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="panel mt-2 collapse" id="detail-physics" style="border-color:var(--amber);">
-            <span class="panel-title">Breakdown — Physics</span>
-            
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 1 — Mechanics</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:92%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">92%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 2 — Thermodynamics</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:84%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">84%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 3 — Wave Motion</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:95%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">95%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Attendance</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:88%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">88%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Lab Practicals</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:80%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">80%</span>
-                </div>
-              </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="detail-chem" style="cursor:pointer;">
-            <div class="course-cover cover-tint-4"><i class="bi bi-droplet-half"></i></div>
-            <div class="course-body">
-              <div class="course-title">Chemistry</div>
-              <div class="course-meta">Mrs. S. Jayasuriya</div>
-              <div class="course-progress-row">
-                <div class="d-flex justify-content-between small text-secondary mb-1"><span>Overall Progress</span><span>71%</span></div>
-                <div class="progress-thin"><span style="width:71%;"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="panel mt-2 collapse" id="detail-chem" style="border-color:var(--amber);">
-            <span class="panel-title">Breakdown — Chemistry</span>
-            
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 1 — Stoichiometry</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:75%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">75%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Attendance</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:68%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">68%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Lab Practicals</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:72%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">72%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Quiz Average</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:69%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">69%</span>
-                </div>
-              </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="detail-db" style="cursor:pointer;">
-            <div class="course-cover cover-tint-1"><i class="bi bi-database"></i></div>
-            <div class="course-body">
-              <div class="course-title">Database Systems</div>
-              <div class="course-meta">Ms. K. Wickrama</div>
-              <div class="course-progress-row">
-                <div class="d-flex justify-content-between small text-secondary mb-1"><span>Overall Progress</span><span>90%</span></div>
-                <div class="progress-thin"><span style="width:90%;"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="panel mt-2 collapse" id="detail-db" style="border-color:var(--amber);">
-            <span class="panel-title">Breakdown — Database Systems</span>
-            
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Assignment 1 — Database Systems</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:96%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">96%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Attendance</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:92%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">92%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Quiz Average</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:88%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">88%</span>
-                </div>
-              </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="course-card" data-expand-target="detail-eng" style="cursor:pointer;">
-            <div class="course-cover cover-tint-2"><i class="bi bi-book"></i></div>
-            <div class="course-body">
-              <div class="course-title">General English</div>
-              <div class="course-meta">Mrs. A. Silva</div>
-              <div class="course-progress-row">
-                <div class="d-flex justify-content-between small text-secondary mb-1"><span>Overall Progress</span><span>55%</span></div>
-                <div class="progress-thin"><span style="width:55%;"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="panel mt-2 collapse" id="detail-eng" style="border-color:var(--amber);">
-            <span class="panel-title">Breakdown — General English</span>
-            
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Participation</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:60%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">60%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Quiz Average</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:52%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">52%</span>
-                </div>
-              </div>
-              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
-                <span class="small">Class Attendance</span>
-                <div class="d-flex align-items-center gap-2" style="width:160px;">
-                  <div class="progress-thin flex-fill"><span style="width:58%;"></span></div>
-                  <span class="small text-secondary" style="width:34px;text-align:right;">58%</span>
-                </div>
-              </div>
-          </div>
-        </div></div>
+<div class="alert alert-danger d-none" id="loadError"></div>
+      <div class="row g-4" id="progressCards">
+        <div class="col-12 text-center text-secondary py-4">Loading…</div>
+      </div>
       <footer class="app-footer">
         <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
         <div class="app-footer-links">
@@ -408,7 +145,158 @@
 </div>
   <!-- Bootstrap 5 JS bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- html2pdf (PDF export) — report-export.js falls back to the browser's
+       print dialog if this doesn't load, so it's safe to load non-critically. -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <script src="../assets/js/script.js"></script>
-  
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/report-export.js"></script>
+  <script>
+  (function () {
+    var cardsEl = document.getElementById('progressCards');
+    var loadError = document.getElementById('loadError');
+    var exportBtn = document.getElementById('exportProgressBtn');
+    var currentUser = null;
+    var currentRows = [];
+    var ICONS = ['bi-journal-bookmark', 'bi-calculator', 'bi-code-slash', 'bi-magnet', 'bi-droplet-half', 'bi-database', 'bi-book'];
+    var TINTS = ['cover-tint-1', 'cover-tint-2', 'cover-tint-3', 'cover-tint-4'];
+
+    function pct(n) { return Math.round(n); }
+
+    function renderCard(row, index) {
+      var e = row.enrollment;
+      var cls = row.cls;
+      var assignRows = row.assignments;
+
+      var done = assignRows.filter(function (a) { return a.submission; }).length;
+      var overallPct = assignRows.length ? pct((done / assignRows.length) * 100) : 0;
+
+      var breakdownHtml = assignRows.length
+        ? assignRows.map(function (a) {
+          var label, barPct;
+          if (!a.submission) {
+            label = 'Not submitted yet';
+            barPct = 0;
+          } else if (a.submission.marks === null || a.submission.marks === undefined) {
+            label = 'Submitted — awaiting grade';
+            barPct = 0;
+          } else {
+            barPct = pct((Number(a.submission.marks) / Number(a.max_marks || 1)) * 100);
+            label = barPct + '%';
+          }
+          return '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="small">' + a.title + '</span>' +
+            '<div class="d-flex align-items-center gap-2" style="width:180px;">' +
+              '<div class="progress-thin flex-fill"><span style="width:' + barPct + '%;"></span></div>' +
+              '<span class="small text-secondary" style="width:130px;text-align:right;">' + label + '</span>' +
+            '</div></div>';
+        }).join('')
+        : '<p class="text-secondary small text-center py-3 mb-0">No assignments have been posted for this class yet.</p>';
+
+      var elId = 'detail-' + e.class_id;
+      var tint = TINTS[index % TINTS.length];
+      var icon = ICONS[index % ICONS.length];
+
+      return '<div class="col-md-6">' +
+        '<div class="course-card" data-bs-toggle="collapse" data-bs-target="#' + elId + '" style="cursor:pointer;">' +
+          '<div class="course-cover ' + tint + '"><i class="bi ' + icon + '"></i></div>' +
+          '<div class="course-body">' +
+            '<div class="course-title">' + e.class_name + '</div>' +
+            '<div class="course-meta">' + (cls && cls.teacher_name ? cls.teacher_name : (e.course_name || '')) + '</div>' +
+            '<div class="course-progress-row">' +
+              '<div class="d-flex justify-content-between small text-secondary mb-1"><span>Assignments Completed</span><span>' + done + '/' + assignRows.length + '</span></div>' +
+              '<div class="progress-thin"><span style="width:' + overallPct + '%;"></span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="panel mt-2 collapse" id="' + elId + '" style="border-color:var(--amber);">' +
+          '<span class="panel-title">Breakdown — ' + e.class_name + '</span>' +
+          breakdownHtml +
+        '</div>' +
+      '</div>';
+    }
+
+    IgniteApi.requireAuth(['Student']).then(function (user) {
+      currentUser = user;
+      return Promise.all([
+        IgniteApi.student.enrollments(user.student_id),
+        IgniteApi.teacher.classes(),
+        IgniteApi.assignment.list(),
+        IgniteApi.assignment.studentSubmissions(user.student_id)
+      ]).then(function (results) {
+        var enrollments = (results[0].data || []).filter(function (e) { return e.status === 'Active'; });
+        var classesById = {};
+        (results[1].data || []).forEach(function (c) { classesById[c.class_id] = c; });
+        var allAssignments = results[2].data || [];
+        var submissionsByAssignment = {};
+        (results[3].data || []).forEach(function (s) { submissionsByAssignment[s.assignment_id] = s; });
+
+        if (!enrollments.length) {
+          cardsEl.innerHTML = '<div class="col-12 text-center text-secondary py-4">You are not enrolled in any classes yet.</div>';
+          return;
+        }
+
+        var rows = enrollments.map(function (e) {
+          var assignmentsForClass = allAssignments.filter(function (a) { return String(a.class_id) === String(e.class_id); });
+          var assignments = assignmentsForClass.map(function (a) {
+            return {
+              assignment_id: a.assignment_id,
+              title: a.title,
+              max_marks: a.max_marks,
+              submission: submissionsByAssignment[a.assignment_id] || null
+            };
+          });
+          return { enrollment: e, cls: classesById[e.class_id], assignments: assignments };
+        });
+
+        currentRows = rows;
+        exportBtn.disabled = false;
+        cardsEl.innerHTML = rows.map(renderCard).join('');
+      });
+    }).catch(function (err) {
+      IgniteApi.showError(loadError, err);
+      cardsEl.innerHTML = '';
+    });
+
+    exportBtn.addEventListener('click', function () {
+      var sections = currentRows.map(function (row) {
+        var e = row.enrollment;
+        var assignRows = row.assignments;
+        var rowsForTable = assignRows.map(function (a) {
+          var status, score;
+          if (!a.submission) {
+            status = 'Not submitted';
+            score = '—';
+          } else if (a.submission.marks === null || a.submission.marks === undefined) {
+            status = 'Submitted — awaiting grade';
+            score = '—';
+          } else {
+            status = 'Graded';
+            score = a.submission.marks + ' / ' + (a.max_marks || '—');
+          }
+          return [a.title, status, score];
+        });
+        var done = assignRows.filter(function (a) { return a.submission; }).length;
+        return {
+          heading: e.class_name,
+          note: done + ' of ' + assignRows.length + ' assignment(s) submitted',
+          columns: ['Assignment', 'Status', 'Score'],
+          rows: rowsForTable
+        };
+      });
+
+      IgniteReportExport.exportToPdf({
+        title: 'My Progress Report',
+        subtitle: 'Assignment completion and scores across all enrolled classes',
+        meta: [
+          ['Student', (currentUser && (currentUser.username || currentUser.email)) || '—'],
+          ['Generated', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })]
+        ],
+        sections: sections,
+        filename: 'my-progress-report'
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
