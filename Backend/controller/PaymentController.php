@@ -1,167 +1,237 @@
 <?php
 
-use LDAP\Result;
+class PaymentController
+{
+    private Payment $model;
 
-    require_once __DIR__ . "/../models/payment.php";
-
-    class PaymentController
-    {
-        private $payment;
-
-        //create the database connection
-        public function _construct($pdo)
-        {
-            $this->payment = new payment($pdo);
-        }
-
-        // GET/payments
-        public function getAll()
-        {
-            $payments = $this->payment->getAll();
-
-            echo json_encode([
-                "success" => true,
-                "data" => $payments
-            ]);
-        }
-
-        // GET/payments/{id}
-        public function getById($id)
-        {
-            $payment = $this->payment->getById($id);
-
-            if (!$payment){
-                http_response_code(404);
-
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Payment not found"
-                ]);
-
-                return;
-            }
-
-            echo json_encode([
-                "success" => true,
-                "data" => $payment
-            ]);
-        }
-
-        // GET/payments/student/{studentId}
-        public function getByStudent($studentId)
-        {
-            $payment = $this->payment->getByStudent($studentId);
-
-            echo json_encode([
-                "success" => true,
-                "data" => $payment
-            ]);
-        }
-
-        // POST/payments
-        public function create()
-        {
-            $data = json_decode(file_get_contents("php://input"), true);
-
-            if(
-                empty($data["student_id"]) ||
-                empty($data["amount"]) ||
-                empty($data["payment_method"]) ||
-                empty($data["payment_date"])
-            ){
-                http_response_code(400);
-
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Required fields are missing"
-                ]);
-
-                return;
-            }
-
-            if (!is_numeric($data["amount"]) || $data["amount"] <= 0){
-
-                http_response_code(400);
-
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Invalid payment amount"
-                ]);
-
-                return;
-            }
-
-            $id = $this->payment->create($data);
-
-            http_response_code(201);
-
-            echo json_encode([
-                "success" => true,
-                "message" => "Payment created successfully",
-                "payment_id" => $id
-            ]);
-        }
-
-        // PUT/payments/{id}
-        public function update($id)
-        {
-            $data = json_decode(file_get_contents("php://input"), true);
-
-            if (
-                empty($data["student_id"]) ||
-                empty($data["amount"]) ||
-                empty($data["payment_method"]) ||
-                empty($data["payment_date"]) ||
-                empty($data["status"])
-            ){
-                http_response_code(400);
-
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Required fields are missing"
-                ]);
-
-                return;
-            }
-
-            $result = $this->payment->update($id, $data);
-
-            if (!$result) {
-                http_response_code(404);
-
-                echo json_encode([
-                    "success" => false,
-                    "messeage" => "Payment could not be updated"
-                ]);
-
-                return;
-            }
-
-            echo json_encode([
-                "success" => true,
-                "message" => "Payment updated successfully"
-            ]);
-        }
-
-        // DELETE/payments/{id}
-        public function delete($id)
-        {
-            $result = $this->payment->delete($id);
-
-            if(!$result){
-                http_response_code(404);
-
-                echo  json_encode([
-                    "success" => false,
-                    "message" => "Payment not found"
-                ]);
-
-                return;
-            }
-
-            echo json_encode([
-                "success" => true,
-                "message" => "Payment deleted successfully"
-            ]);
-        }
+    public function __construct(
+        Payment $model
+    ) {
+        $this->model = $model;
     }
+
+
+    public function packages(): void
+    {
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model->getPackages()
+        ]);
+    }
+
+    public function createPackage(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->model
+                ->createPackage($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Fee package created successfully",
+            "package_id" => $id
+        ]);
+    }
+
+    public function updatePackage(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->model
+            ->updatePackage($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Fee package updated successfully"
+        ]);
+    }
+
+    public function deletePackage(
+        int $id
+    ): void {
+
+        $this->model
+            ->deletePackage($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Fee package deleted successfully"
+        ]);
+    }
+
+
+    public function payments(): void
+    {
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model
+                    ->getPayments()
+        ]);
+    }
+
+    public function studentPayments(
+        int $studentId
+    ): void {
+
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model
+                    ->getStudentPayments(
+                        $studentId
+                    )
+        ]);
+    }
+
+    public function createPayment(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->model
+                ->createPayment($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Payment created successfully",
+            "payment_id" => $id
+        ]);
+    }
+
+    public function updatePayment(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->model
+            ->updatePayment($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Payment updated successfully"
+        ]);
+    }
+
+
+    public function invoices(): void
+    {
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model
+                    ->getInvoices()
+        ]);
+    }
+
+    public function createInvoice(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->model
+                ->createInvoice($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Invoice created successfully",
+            "invoice_id" => $id
+        ]);
+    }
+
+
+    public function complaints(): void
+    {
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model
+                    ->getComplaints()
+        ]);
+    }
+
+    public function studentComplaints(
+        int $studentId
+    ): void {
+
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->model
+                    ->getStudentComplaints(
+                        $studentId
+                    )
+        ]);
+    }
+
+    public function createComplaint(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->model
+                ->createComplaint($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Complaint submitted successfully",
+            "complaint_id" => $id
+        ]);
+    }
+
+    public function respondComplaint(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        $this->model->respondComplaint(
+            $id,
+            $data,
+            (int) $_SESSION["user_id"]
+        );
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Complaint response saved successfully"
+        ]);
+    }
+}

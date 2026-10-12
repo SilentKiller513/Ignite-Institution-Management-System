@@ -2,125 +2,294 @@
 
 class CourseController
 {
-    private PDO $db;
+    private Course $courseModel;
 
-    public function __construct(PDO $db)
-    {
-        $this->db = $db;
+    public function __construct(
+        Course $courseModel
+    ) {
+        $this->courseModel = $courseModel;
     }
 
 
-    public function getAll()
+    public function categories(): void
     {
-        $stmt = $this->db->query("
-            SELECT
-                c.course_id,
-                c.course_name,
-                c.course_code,
-                c.description,
-                c.duration,
-                c.fee,
-                c.status,
-                cat.category_name
-            FROM courses c
-            LEFT JOIN categories cat
-                ON c.category_id = cat.category_id
-            ORDER BY c.course_id DESC
-        ");
-
         echo json_encode([
             "success" => true,
-            "data" => $stmt->fetchAll()
+            "data" =>
+                $this->courseModel
+                    ->getCategories()
         ]);
     }
 
-
-    public function create()
+    public function createCategory(): void
     {
         $data = json_decode(
             file_get_contents("php://input"),
             true
         );
 
-        $stmt = $this->db->prepare("
-            INSERT INTO courses
-            (
-                category_id,
-                course_name,
-                course_code,
-                description,
-                duration,
-                fee
-            )
-            VALUES (?, ?, ?, ?, ?, ?)
-        ");
-
-        $stmt->execute([
-            $data["category_id"] ?? null,
-            $data["course_name"],
-            $data["course_code"],
-            $data["description"] ?? null,
-            $data["duration"] ?? null,
-            $data["fee"] ?? null
-        ]);
+        $this->courseModel
+            ->createCategory($data);
 
         echo json_encode([
             "success" => true,
-            "message" => "Course created successfully"
+            "message" =>
+                "Category created successfully"
+        ]);
+    }
+
+    public function updateCategory(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->courseModel
+            ->updateCategory($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Category updated successfully"
+        ]);
+    }
+
+    public function deleteCategory(
+        int $id
+    ): void {
+
+        $this->courseModel
+            ->deleteCategory($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Category deleted successfully"
         ]);
     }
 
 
-    public function update($id)
+    public function courses(): void
+    {
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->courseModel
+                    ->getCourses()
+        ]);
+    }
+
+    public function getCourse(
+        int $id
+    ): void {
+
+        $course =
+            $this->courseModel->getCourse($id);
+
+        if (!$course) {
+
+            http_response_code(404);
+
+            echo json_encode([
+                "success" => false,
+                "message" => "Course not found"
+            ]);
+
+            return;
+        }
+
+        echo json_encode([
+            "success" => true,
+            "data" => $course
+        ]);
+    }
+
+    public function createCourse(): void
     {
         $data = json_decode(
             file_get_contents("php://input"),
             true
         );
 
-        $stmt = $this->db->prepare("
-            UPDATE courses
-            SET
-                category_id = ?,
-                course_name = ?,
-                course_code = ?,
-                description = ?,
-                duration = ?,
-                fee = ?,
-                status = ?
-            WHERE course_id = ?
-        ");
-
-        $stmt->execute([
-            $data["category_id"],
-            $data["course_name"],
-            $data["course_code"],
-            $data["description"],
-            $data["duration"],
-            $data["fee"],
-            $data["status"],
-            $id
-        ]);
+        $id =
+            $this->courseModel
+                ->createCourse($data);
 
         echo json_encode([
             "success" => true,
-            "message" => "Course updated successfully"
+            "message" =>
+                "Course created successfully",
+            "course_id" => $id
+        ]);
+    }
+
+    public function updateCourse(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->courseModel
+            ->updateCourse($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Course updated successfully"
+        ]);
+    }
+
+    public function deleteCourse(
+        int $id
+    ): void {
+
+        $this->courseModel
+            ->deleteCourse($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Course deleted successfully"
         ]);
     }
 
 
-    public function delete($id)
+    public function lessons(): void
     {
-        $stmt = $this->db->prepare("
-            DELETE FROM courses
-            WHERE course_id = ?
-        ");
-
-        $stmt->execute([$id]);
+        $classId =
+            isset($_GET["class_id"])
+                ? (int) $_GET["class_id"]
+                : null;
 
         echo json_encode([
             "success" => true,
-            "message" => "Course deleted successfully"
+            "data" =>
+                $this->courseModel
+                    ->getLessons($classId)
+        ]);
+    }
+
+    public function createLesson(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->courseModel
+                ->createLesson($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Lesson created successfully",
+            "lesson_id" => $id
+        ]);
+    }
+
+    public function updateLesson(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->courseModel
+            ->updateLesson($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Lesson updated successfully"
+        ]);
+    }
+
+    public function deleteLesson(
+        int $id
+    ): void {
+
+        $this->courseModel
+            ->deleteLesson($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Lesson deleted successfully"
+        ]);
+    }
+
+
+    public function materials(): void
+    {
+        $lessonId =
+            (int) ($_GET["lesson_id"] ?? 0);
+
+        echo json_encode([
+            "success" => true,
+            "data" =>
+                $this->courseModel
+                    ->getMaterials($lessonId)
+        ]);
+    }
+
+    public function createMaterial(): void
+    {
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $id =
+            $this->courseModel
+                ->createMaterial($data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Learning material created successfully",
+            "material_id" => $id
+        ]);
+    }
+
+    public function updateMaterial(
+        int $id
+    ): void {
+
+        $data = json_decode(
+            file_get_contents("php://input"),
+            true
+        );
+
+        $this->courseModel
+            ->updateMaterial($id, $data);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Learning material updated successfully"
+        ]);
+    }
+
+    public function deleteMaterial(
+        int $id
+    ): void {
+
+        $this->courseModel
+            ->deleteMaterial($id);
+
+        echo json_encode([
+            "success" => true,
+            "message" =>
+                "Learning material deleted successfully"
         ]);
     }
 }

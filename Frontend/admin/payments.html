@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments · IgnITe</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- App styles -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="sidebar" id="appSidebar">
+  <div class="brand"><img src="../assets/img/logo.png" alt="IgnITe" class="brand-logo"></div>
+  <span class="role-tag">Administrator</span>
+
+  <a class="nav-link " href="dashboard.html">
+    <i class="bi bi-grid-1x2"></i> Dashboard
+  </a>
+
+  <div class="nav-section-label">Students</div>
+  <a class="nav-link " href="students-list.html"><i class="bi bi-people"></i> Student List</a>
+  <a class="nav-link " href="students-attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+
+  <div class="nav-section-label">Teachers</div>
+  <a class="nav-link " href="teachers-list.html"><i class="bi bi-person-badge"></i> Teacher List</a>
+
+  <div class="nav-section-label">Courses</div>
+  <a class="nav-link " href="courses-list.html"><i class="bi bi-journal-bookmark"></i> Course List</a>
+  <a class="nav-link " href="courses-lessons.html"><i class="bi bi-collection-play"></i> Lessons</a>
+  <a class="nav-link " href="courses-categories.html"><i class="bi bi-tags"></i> Categories</a>
+
+  <div class="nav-section-label">Timetable</div>
+  <a class="nav-link " href="timetable.html"><i class="bi bi-calendar3"></i> Timetable</a>
+
+
+  <div class="nav-section-label">Payments</div>
+  <a class="nav-link active" href="payments.html"><i class="bi bi-credit-card"></i> Payments</a>
+  <a class="nav-link " href="payments-fee-packages.html"><i class="bi bi-box-seam"></i> Fee Packages</a>
+
+  <div class="nav-section-label">Feedback &amp; Complaints</div>
+  <a class="nav-link " href="feedback.html"><i class="bi bi-chat-square-text"></i> Feedback</a>
+  <a class="nav-link " href="complaints.html"><i class="bi bi-flag"></i> Complaints</a>
+
+  <div class="nav-section-label">Notifications</div>
+  <a class="nav-link " href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a>
+  <a class="nav-link " href="notifications.html"><i class="bi bi-bell"></i> Notifications</a>
+
+  <div class="nav-section-label">Reports</div>
+  <a class="nav-link " href="reports.html"><i class="bi bi-bar-chart"></i> Reports</a>
+
+  <div class="nav-section-label">Settings</div>
+  <a class="nav-link " href="settings.html"><i class="bi bi-gear-wide-connected"></i> Settings</a>
+  <a class="nav-link " href="profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+  <a class="nav-link" href="../login.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+</nav>
+
+  <div class="main-col">
+    <div class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-sm d-lg-none" id="sidebarToggle" aria-label="Toggle menu">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="search-box d-none d-md-flex">
+      <i class="bi bi-search text-secondary"></i>
+      <input type="text" placeholder="Search students, courses, invoices…">
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-2">
+    <a href="#" class="icon-btn" title="Notifications">
+      <i class="bi bi-bell"></i>
+      <span class="dot-badge"></span>
+    </a>
+    <a href="#" class="icon-btn" title="Messages">
+      <i class="bi bi-envelope"></i>
+    </a>
+    <div class="dropdown">
+      <a href="#" class="d-flex align-items-center gap-2 text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+        <div class="avatar">SP</div>
+        <div class="d-none d-md-block">
+          <div class="fw-semibold small text-dark">Sanjeewan Perera</div>
+          <div class="text-secondary" style="font-size:.72rem;">Administrator</div>
+        </div>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Account Settings</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="../login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+    <div class="page-body">
+      <div class="breadcrumb-bar">
+        <div>
+          <h1>Payments</h1>
+          <div class="crumbs"><a href="dashboard.html">Dashboard</a> / Payments / Overview</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-brand btn-sm" id="btnPrintPaid"><i class="bi bi-printer me-1"></i>Print</button>
+          <a href="#" id="btnRecordPayment" class="btn btn-brand btn-sm" data-bs-toggle="modal" data-bs-target="#paymentModal"><i class="bi bi-plus-lg me-1"></i>Record Payment</a>
+        </div>
+      </div>
+
+      <div class="panel mb-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-8">
+            <input type="text" class="form-control form-control-sm" id="paymentSearch" placeholder="Search...">
+          </div>
+          <div class="col-md-4">
+            <select class="form-select form-select-sm" id="paymentStatusFilter">
+              <option value="">All Status</option>
+              <option value="active">Paid</option>
+              <option value="pending">Pending</option>
+              <option value="inactive">Overdue</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="table mb-0" id="paymentsTable">
+          <thead><tr><th>Package Name</th><th>ID</th><th>Course ID</th><th>Amount</th><th>Status</th><th class='text-end'>Actions</th></tr></thead>
+          <tbody>
+            <tr data-status="active" data-row-label="invoice INV-3021"><td>Standard Plan</td><td data-invoice-no="INV-3021">INV-3021</td><td>CRS-101</td><td>Rs. 25,000</td><td><span class="badge-status active">Paid</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-print-row' title='Print'><i class="bi bi-printer"></i></a><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
+<tr data-status="pending" data-row-label="invoice INV-3020"><td>Standard Plan</td><td data-invoice-no="INV-3020">INV-3020</td><td>CRS-102</td><td>Rs. 25,000</td><td><span class="badge-status pending">Pending</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-print-row' title='Print'><i class="bi bi-printer"></i></a><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
+<tr data-status="inactive" data-row-label="invoice INV-3019"><td>Flexi Plan</td><td data-invoice-no="INV-3019">INV-3019</td><td>CRS-102</td><td>Rs. 12,500</td><td><span class="badge-status inactive">Overdue</span></td><td class='text-end'><a href='#' class='btn btn-sm btn-outline-brand me-1 js-print-row' title='Print'><i class="bi bi-printer"></i></a><a href='#' class='btn btn-sm btn-outline-brand me-1 js-edit-row'><i class="bi bi-pencil"></i></a><a href='#' class='btn btn-sm btn-outline-brand text-danger js-delete-row'><i class="bi bi-trash"></i></a></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-secondary small" id="paymentsCount">Showing 3 of 3 records</span>
+        <nav><ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled"><a class="page-link" href="#">Prev</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">Next</a></li>
+        </ul></nav>
+      </div>
+      <footer class="app-footer">
+        <span>&copy; <span class="js-year">2026</span> IgnITe. All rights reserved.</span>
+        <div class="app-footer-links">
+          <a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About Us</a>
+          <a href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+          <a href="../index.html">Public Site</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title font-display">About IgnITe</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <p class="text-secondary">IgnITe is a single, dependable home for admissions, timetables, assignments, attendance, and fee collection — built for tuition centres and small institutes.</p>
+          <p class="text-secondary mb-0">We work with staff and students every day to keep the day-to-day organised and transparent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title font-display">Contact Us</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <ul class="list-unstyled small text-secondary mb-0">
+            <li class="mb-2 d-flex gap-2"><i class="bi bi-geo-alt mt-1"></i><span>123 Galle Road, Colombo, Sri Lanka</span></li>
+            <li class="mb-2 d-flex gap-2"><i class="bi bi-envelope mt-1"></i><a href="mailto:hello@ignite-ems.com">hello@ignite-ems.com</a></li>
+            <li class="mb-0 d-flex gap-2"><i class="bi bi-telephone mt-1"></i><a href="tel:+94112345678">+94 11 234 5678</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Payment modal — invoice # is auto-generated, never entered manually -->
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display" id="paymentModalTitle">Record Payment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="paymentForm" class="row g-3" novalidate>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Package Name</label>
+              <input type="text" class="form-control" name="packageName" required placeholder="e.g. Standard Plan">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">ID (auto-generated)</label>
+              <input type="text" class="form-control" name="invoiceId" id="paymentInvoiceId" readonly>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Course ID</label>
+              <input type="text" class="form-control" name="courseId" required placeholder="e.g. CRS-101">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Amount</label>
+              <input type="text" class="form-control" name="amount" required placeholder="e.g. Rs. 25,000">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Status</label>
+              <select class="form-select" name="status"><option>Paid</option><option>Pending</option><option>Overdue</option></select>
+            </div>
+            <div class="col-12 d-flex gap-2 justify-content-end mt-2">
+              <button type="button" class="btn btn-outline-brand me-auto" id="paymentFormPrint" title="Print this record"><i class="bi bi-printer me-1"></i>Print</button>
+              <button type="button" class="btn btn-outline-brand px-4" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-brand px-4" id="paymentFormSubmit">Record Payment</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+  <!-- Bootstrap 5 JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/script.js"></script>
+  <script>
+  (function () {
+    var table = document.getElementById('paymentsTable');
+    var tbody = table.querySelector('tbody');
+    var countEl = document.getElementById('paymentsCount');
+    Ignite.bindTableFilter({
+      searchInput: document.getElementById('paymentSearch'),
+      statusSelect: document.getElementById('paymentStatusFilter'),
+      tbody: tbody, countEl: countEl
+    });
+    Ignite.bindDelete(tbody, countEl);
+
+    document.getElementById('btnPrintPaid').addEventListener('click', function () {
+      var paidRows = Array.prototype.filter.call(tbody.querySelectorAll('tr'), function (row) {
+        return row.getAttribute('data-status') === 'active' && row.style.display !== 'none';
+      });
+      Ignite.printRows(table, paidRows, 'Paid Invoices');
+    });
+
+    tbody.addEventListener('click', function (e) {
+      var printBtn = e.target.closest('.js-print-row');
+      if (!printBtn) return;
+      e.preventDefault();
+      var row = printBtn.closest('tr');
+      Ignite.printRows(table, [row], 'Payment Receipt · ' + row.children[1].textContent.trim());
+    });
+
+    var modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+    var form = document.getElementById('paymentForm');
+    var title = document.getElementById('paymentModalTitle');
+    var submitBtn = document.getElementById('paymentFormSubmit');
+    var editingRow = null;
+
+    document.getElementById('paymentFormPrint').addEventListener('click', function () {
+      var invoiceId = document.getElementById('paymentInvoiceId').value || 'N/A';
+      var rows = [
+        ['Package Name', form.packageName.value || '-'],
+        ['Invoice ID', invoiceId],
+        ['Course ID', form.courseId.value || '-'],
+        ['Amount', form.amount.value || '-'],
+        ['Status', form.status.value || '-']
+      ];
+      var win = window.open('', '_blank', 'width=700,height=600');
+      if (!win) { window.alert('Please allow pop-ups to print this record.'); return; }
+      var bodyHtml = rows.map(function (r) {
+        return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+      }).join('');
+      win.document.write(
+        '<!DOCTYPE html><html><head><title>Payment Receipt · ' + invoiceId + '</title>' +
+        '<style>body{font-family:Arial,sans-serif;padding:24px;color:#1F2A37;}' +
+        'table{width:100%;border-collapse:collapse;} th,td{border:1px solid #ccc;padding:8px 10px;font-size:13px;text-align:left;}' +
+        'th{background:#f3f1ea;width:160px;} h1{font-size:18px;margin-bottom:16px;}</style></head><body>' +
+        '<h1>Payment Receipt</h1>' +
+        '<table><tbody>' + bodyHtml + '</tbody></table>' +
+        '<script>window.onload=function(){window.print();};<' + '/script>' +
+        '</body></html>'
+      );
+      win.document.close();
+    });
+
+    document.getElementById('btnRecordPayment').addEventListener('click', function () {
+      editingRow = null;
+      form.reset();
+      title.textContent = 'Record Payment';
+      submitBtn.textContent = 'Record Payment';
+      form.classList.remove('was-validated');
+      document.getElementById('paymentInvoiceId').value = Ignite.generateInvoiceNumber(tbody);
+    });
+
+    tbody.addEventListener('click', function (e) {
+      var editBtn = e.target.closest('.js-edit-row');
+      if (!editBtn) return;
+      e.preventDefault();
+      editingRow = editBtn.closest('tr');
+      var c = editingRow.children;
+      form.packageName.value = c[0].textContent.trim();
+      document.getElementById('paymentInvoiceId').value = c[1].textContent.trim();
+      form.courseId.value = c[2].textContent.trim();
+      form.amount.value = c[3].textContent.trim();
+      form.status.value = c[4].textContent.trim();
+      title.textContent = 'Edit Payment';
+      submitBtn.textContent = 'Update Payment';
+      modal.show();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+      var statusVal = form.status.value;
+      var statusClass = statusVal === 'Paid' ? 'active' : (statusVal === 'Pending' ? 'pending' : 'inactive');
+      var badge = '<span class="badge-status ' + statusClass + '">' + statusVal + '</span>';
+      var invoiceId = document.getElementById('paymentInvoiceId').value;
+      if (editingRow) {
+        editingRow.children[0].textContent = form.packageName.value;
+        editingRow.children[1].textContent = invoiceId;
+        editingRow.children[1].setAttribute('data-invoice-no', invoiceId);
+        editingRow.children[2].textContent = form.courseId.value;
+        editingRow.children[3].textContent = form.amount.value;
+        editingRow.children[4].innerHTML = badge;
+        editingRow.setAttribute('data-status', statusClass);
+        editingRow.setAttribute('data-row-label', 'invoice ' + invoiceId);
+      } else {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-status', statusClass);
+        tr.setAttribute('data-row-label', 'invoice ' + invoiceId);
+        tr.innerHTML = '<td>' + form.packageName.value + '</td><td data-invoice-no="' + invoiceId + '">' + invoiceId + '</td><td>' + form.courseId.value + '</td><td>' + form.amount.value + '</td><td>' + badge + '</td>' +
+          '<td class="text-end"><a href="#" class="btn btn-sm btn-outline-brand me-1 js-print-row" title="Print"><i class="bi bi-printer"></i></a><a href="#" class="btn btn-sm btn-outline-brand me-1 js-edit-row"><i class="bi bi-pencil"></i></a><a href="#" class="btn btn-sm btn-outline-brand text-danger js-delete-row"><i class="bi bi-trash"></i></a></td>';
+        tbody.appendChild(tr);
+      }
+      Ignite.updateCount(tbody, countEl);
+      modal.hide();
+    });
+  })();
+  </script>
+</body>
+</html>
